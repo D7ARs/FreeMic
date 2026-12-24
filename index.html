@@ -521,7 +521,7 @@
           <span class="text-xs mono text-slate-400">video</span>
         </div>
         <div class="rounded-2xl bg-black/90 border border-white/10 p-2 sm:p-3 shadow-inner" style="box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.85);">
-          <video id="mediaElement" playsinline controls crossorigin="anonymous" class="w-full max-h-[58vh] rounded-xl bg-black object-contain"></video>
+          <video id="mediaElement" playsinline controls class="w-full max-h-[58vh] rounded-xl bg-black object-contain"></video>
         </div>
       </div>
 
@@ -602,7 +602,6 @@
           </div>
         </div>
 
-        <!-- 2. Room Reverb (Empty Hall Echo) -->
         <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
           <div class="flex items-start justify-between">
             <div>
@@ -643,16 +642,16 @@
               </h2>
               <p class="text-xs text-slate-400 mt-0.5">محاكاة قاعة واسعة فارغة</p>
             </div>
-            <span id="reverbVal" class="mono text-xs font-bold px-2 py-1 rounded-lg bg-black/60 border border-white/10" style="color: var(--accent)">20%</span>
+            <span id="reverbVal2" class="mono text-xs font-bold px-2 py-1 rounded-lg bg-black/60 border border-white/10" style="color: var(--accent)">20%</span>
           </div>
 
-          <input id="reverbSlider" type="range" min="0" max="1" step="0.01" value="0.2" class="d7-slider" />
+          <input id="reverbSlider2" type="range" min="0" max="1" step="0.01" value="0.2" class="d7-slider" />
 
           <div class="flex items-center justify-between gap-2 pt-1">
             <span class="text-xs text-slate-400">طول الذيل:</span>
             <div class="flex items-center gap-2">
-              <input id="reverbDecaySlider" type="range" min="0.6" max="5.5" step="0.1" value="2.6" class="d7-slider w-24" />
-              <span id="reverbDecayVal" class="mono text-xs font-bold text-slate-200 w-11 text-left">47%</span>
+              <input id="reverbDecaySlider2" type="range" min="0.6" max="5.5" step="0.1" value="2.6" class="d7-slider w-24" />
+              <span id="reverbDecayVal2" class="mono text-xs font-bold text-slate-200 w-11 text-left">47%</span>
             </div>
           </div>
         </div>
@@ -687,7 +686,6 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-        <!-- 3-Band EQ & Master Faders -->
         <div class="lg:col-span-5 glass-panel rounded-2xl p-5">
           <div class="flex items-center justify-between mb-5">
             <h2 class="font-black text-base text-white flex items-center gap-2">
@@ -738,52 +736,6 @@
             </div>
           </div>
         </div>
-
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
-          <div class="flex items-start justify-between">
-            <div>
-              <h2 class="font-black text-base text-white flex items-center gap-2">
-                <svg class="w-4 h-4" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M9 18V5l12-2v13"/>
-                  <circle cx="6" cy="18" r="3"/>
-                  <circle cx="18" cy="16" r="3"/>
-                </svg>
-                تغيير طبقة الصوت
-              </h2>
-              <p class="text-xs text-slate-400 mt-0.5">سرعة/طبقة + فورمانت EQ</p>
-            </div>
-            <span id="pitchVal" class="mono text-xs font-bold px-2 py-1 rounded-lg bg-black/60 border border-white/10" style="color: var(--accent)">1.00x</span>
-          </div>
-
-          <input id="pitchSlider" type="range" min="0.55" max="1.65" step="0.01" value="1.0" class="d7-slider" />
-
-          <div class="flex items-center justify-between gap-2 pt-1">
-            <span class="text-xs text-slate-400">فورمانت:</span>
-            <div class="flex items-center gap-2">
-              <input id="formantSlider" type="range" min="-14" max="14" step="1" value="0" class="d7-slider w-24" />
-              <span id="formantVal" class="mono text-xs font-bold text-slate-200 w-11 text-left">0%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-
-        <div class="lg:col-span-5 glass-panel rounded-2xl p-5">
-        <!-- Extra Modules: Stereo Widener, Bitcrusher, Compressor, Spectrum Analyzer -->
-        <div class="lg:col-span-7 glass-panel rounded-2xl p-5 flex flex-col gap-4">
-          <div class="flex items-center justify-between">
-            <h2 class="font-black text-base text-white flex items-center gap-2">
-              <svg class="w-4 h-4" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="7" height="7" rx="1"/>
-                <rect x="14" y="3" width="7" height="7" rx="1"/>
-                <rect x="14" y="14" width="7" height="7" rx="1"/>
-                <rect x="3" y="14" width="7" height="7" rx="1"/>
-              </svg>
-              إضافات المكسر المتقدمة
-            </h2>
-            <span class="badge-new">جديد !!</span>
-          </div>
 
         <div class="lg:col-span-7 glass-panel rounded-2xl p-5 flex flex-col gap-4">
           <div class="flex items-center justify-between">
@@ -950,6 +902,7 @@
       let ctx = null;
       let mediaEl = $('mediaElement');
       let mediaSourceNode = null;
+      let audioGraphConnected = false;
       let micStream = null;
       let micSourceNode = null;
       let micGainNode = null;
@@ -1037,92 +990,98 @@
       }
 
       function initAudioGraph() {
-        if (ctx) return;
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        ctx = new AudioCtx();
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          ctx = new AudioCtx();
 
-        mediaSourceNode = ctx.createMediaElementSource(mediaEl);
+          boostNode = ctx.createGain();
+          clipperNode = ctx.createWaveShaper();
+          clipperNode.curve = makeSoftClipCurve(0.6);
 
-        boostNode = ctx.createGain();
-        clipperNode = ctx.createWaveShaper();
-        clipperNode.curve = makeSoftClipCurve(0.6);
+          eqLowNode = ctx.createBiquadFilter();
+          eqLowNode.type = 'lowshelf';
+          eqLowNode.frequency.value = 180;
 
-        eqLowNode = ctx.createBiquadFilter();
-        eqLowNode.type = 'lowshelf';
-        eqLowNode.frequency.value = 180;
+          eqMidNode = ctx.createBiquadFilter();
+          eqMidNode.type = 'peaking';
+          eqMidNode.frequency.value = 1100;
+          eqMidNode.Q.value = 1.0;
 
-        eqMidNode = ctx.createBiquadFilter();
-        eqMidNode.type = 'peaking';
-        eqMidNode.frequency.value = 1100;
-        eqMidNode.Q.value = 1.0;
+          eqHighNode = ctx.createBiquadFilter();
+          eqHighNode.type = 'highshelf';
+          eqHighNode.frequency.value = 4800;
 
-        eqHighNode = ctx.createBiquadFilter();
-        eqHighNode.type = 'highshelf';
-        eqHighNode.frequency.value = 4800;
+          formantNode = ctx.createBiquadFilter();
+          formantNode.type = 'peaking';
+          formantNode.frequency.value = 650;
+          formantNode.Q.value = 3.2;
 
-        formantNode = ctx.createBiquadFilter();
-        formantNode.type = 'peaking';
-        formantNode.frequency.value = 650;
-        formantNode.Q.value = 3.2;
+          compressorNode = ctx.createDynamicsCompressor();
+          compressorNode.threshold.value = -24;
+          compressorNode.ratio.value = 6;
 
-        compressorNode = ctx.createDynamicsCompressor();
-        compressorNode.threshold.value = -24;
-        compressorNode.ratio.value = 6;
+          crusherNode = ctx.createWaveShaper();
+          crusherNode.curve = makeBitcrusherCurve(0);
 
-        crusherNode = ctx.createWaveShaper();
-        crusherNode.curve = makeBitcrusherCurve(0);
+          reverbNode = ctx.createConvolver();
+          generateImpulse(2.6);
+          reverbWetNode = ctx.createGain();
+          reverbWetNode.gain.value = 0.2;
 
-        reverbNode = ctx.createConvolver();
-        generateImpulse(2.6);
-        reverbWetNode = ctx.createGain();
-        reverbWetNode.gain.value = 0.2;
+          delayNode = ctx.createDelay(2.0);
+          delayNode.delayTime.value = 0.32;
+          delayFeedbackNode = ctx.createGain();
+          delayFeedbackNode.gain.value = 0.45;
+          delayWetNode = ctx.createGain();
+          delayWetNode.gain.value = 0.15;
 
-        delayNode = ctx.createDelay(2.0);
-        delayNode.delayTime.value = 0.32;
-        delayFeedbackNode = ctx.createGain();
-        delayFeedbackNode.gain.value = 0.45;
-        delayWetNode = ctx.createGain();
-        delayWetNode.gain.value = 0.15;
+          splitterNode = ctx.createChannelSplitter(2);
+          mergerNode = ctx.createChannelMerger(2);
+          stereoGainL = ctx.createGain();
+          stereoGainR = ctx.createGain();
 
-        splitterNode = ctx.createChannelSplitter(2);
-        mergerNode = ctx.createChannelMerger(2);
-        stereoGainL = ctx.createGain();
-        stereoGainR = ctx.createGain();
+          analyserNode = ctx.createAnalyser();
+          analyserNode.fftSize = 256;
 
-        analyserNode = ctx.createAnalyser();
-        analyserNode.fftSize = 256;
+          masterGainNode = ctx.createGain();
+          masterGainNode.gain.value = 0.85;
 
-        masterGainNode = ctx.createGain();
-        masterGainNode.gain.value = 0.85;
+          boostNode.connect(clipperNode);
+          clipperNode.connect(crusherNode);
+          crusherNode.connect(eqLowNode);
+          eqLowNode.connect(eqMidNode);
+          eqMidNode.connect(eqHighNode);
+          eqHighNode.connect(formantNode);
+          formantNode.connect(compressorNode);
 
-        mediaSourceNode.connect(boostNode);
-        boostNode.connect(clipperNode);
-        clipperNode.connect(crusherNode);
-        crusherNode.connect(eqLowNode);
-        eqLowNode.connect(eqMidNode);
-        eqMidNode.connect(eqHighNode);
-        eqHighNode.connect(formantNode);
-        formantNode.connect(compressorNode);
+          compressorNode.connect(splitterNode);
+          splitterNode.connect(stereoGainL, 0);
+          splitterNode.connect(stereoGainR, 1);
+          stereoGainL.connect(mergerNode, 0, 0);
+          stereoGainR.connect(mergerNode, 0, 1);
+          mergerNode.connect(analyserNode);
 
-        compressorNode.connect(splitterNode);
-        splitterNode.connect(stereoGainL, 0);
-        splitterNode.connect(stereoGainR, 1);
-        stereoGainL.connect(mergerNode, 0, 0);
-        stereoGainR.connect(mergerNode, 0, 1);
-        mergerNode.connect(analyserNode);
+          compressorNode.connect(reverbNode);
+          reverbNode.connect(reverbWetNode);
+          reverbWetNode.connect(analyserNode);
 
-        compressorNode.connect(reverbNode);
-        reverbNode.connect(reverbWetNode);
-        reverbWetNode.connect(analyserNode);
+          compressorNode.connect(delayNode);
+          delayNode.connect(delayFeedbackNode);
+          delayFeedbackNode.connect(delayNode);
+          delayNode.connect(delayWetNode);
+          delayWetNode.connect(analyserNode);
 
-        compressorNode.connect(delayNode);
-        delayNode.connect(delayFeedbackNode);
-        delayFeedbackNode.connect(delayNode);
-        delayNode.connect(delayWetNode);
-        delayWetNode.connect(analyserNode);
+          analyserNode.connect(masterGainNode);
+          masterGainNode.connect(ctx.destination);
+        }
 
-        analyserNode.connect(masterGainNode);
-        masterGainNode.connect(ctx.destination);
+        if (!audioGraphConnected) {
+          try {
+            mediaSourceNode = ctx.createMediaElementSource(mediaEl);
+            mediaSourceNode.connect(boostNode);
+            audioGraphConnected = true;
+          } catch {}
+        }
 
         syncAllParams();
       }
@@ -1152,9 +1111,6 @@
         const boost = parseFloat($('boostSlider').value);
         const reverb = parseFloat($('reverbSlider').value);
         const decay = parseFloat($('reverbDecaySlider').value);
-        const delayMix = parseFloat($('delayMixSlider').value);
-        const delayTime = parseFloat($('delayTimeSlider').value);
-        const delayFb = parseFloat($('delayFbSlider').value);
         const pitch = parseFloat($('pitchSlider').value);
         const formant = parseFloat($('formantSlider').value);
         const low = parseFloat($('eqLow').value);
@@ -1168,12 +1124,14 @@
         const decayPct = Math.round(((decay - 0.6) / (5.5 - 0.6)) * 100);
         const formantPct = Math.round((formant / 14) * 100);
 
+        $('reverbSlider2').value = reverb;
+        $('reverbDecaySlider2').value = decay;
+
         $('boostVal').textContent = `${boost.toFixed(1)}x`;
         $('reverbVal').textContent = `${Math.round(reverb * 100)}%`;
+        $('reverbVal2').textContent = `${Math.round(reverb * 100)}%`;
         $('reverbDecayVal').textContent = `${decayPct}%`;
-        $('delayMixVal').textContent = `${Math.round(delayMix * 100)}%`;
-        $('delayTimeVal').textContent = `${delayTime.toFixed(2)}s`;
-        $('delayFbVal').textContent = `${Math.round(delayFb * 100)}%`;
+        $('reverbDecayVal2').textContent = `${decayPct}%`;
         $('pitchVal').textContent = `${pitch.toFixed(2)}x`;
         $('formantVal').textContent = `${formantPct}%`;
         $('eqLowVal').textContent = `${low > 0 ? '+' : ''}${low}dB`;
@@ -1197,9 +1155,6 @@
         formantNode.gain.setTargetAtTime(formant, now, 0.03);
         compressorNode.threshold.setTargetAtTime(comp, now, 0.04);
         reverbWetNode.gain.setTargetAtTime(reverb, now, 0.04);
-        delayNode.delayTime.setTargetAtTime(delayTime, now, 0.03);
-        delayFeedbackNode.gain.setTargetAtTime(delayFb, now, 0.03);
-        delayWetNode.gain.setTargetAtTime(delayMix, now, 0.04);
         masterGainNode.gain.setTargetAtTime(master, now, 0.02);
 
         const widthBoost = 0.6 + stereo * 0.8;
@@ -1208,11 +1163,24 @@
       }
 
       [
-        'boostSlider', 'reverbSlider', 'reverbDecaySlider', 'delayMixSlider',
-        'delayTimeSlider', 'delayFbSlider', 'pitchSlider', 'formantSlider',
+        'boostSlider', 'reverbSlider', 'reverbDecaySlider', 'pitchSlider', 'formantSlider',
         'eqLow', 'eqMid', 'eqHigh', 'masterVol', 'stereoSlider', 'crushSlider', 'compSlider'
       ].forEach((id) => {
         $(id).addEventListener('input', syncAllParams);
+      });
+
+      $('reverbSlider2').addEventListener('input', (e) => {
+        $('reverbSlider').value = e.target.value;
+        syncAllParams();
+      });
+
+      $('reverbDecaySlider2').addEventListener('input', (e) => {
+        $('reverbDecaySlider').value = e.target.value;
+        syncAllParams();
+      });
+
+      $('reverbDecaySlider2').addEventListener('change', (e) => {
+        generateImpulse(parseFloat(e.target.value));
       });
 
       ['liveVolSlider', 'liveEchoSlider', 'liveHugeSlider', 'livePitchSlider'].forEach((id) => {
@@ -1362,6 +1330,7 @@
       $('mediaFileInput').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
+        mediaEl.removeAttribute('crossorigin');
         const url = URL.createObjectURL(file);
         mediaEl.src = url;
         mediaEl.load();
@@ -1384,6 +1353,7 @@
       dropZone.addEventListener('drop', (e) => {
         const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
         if (!file) return;
+        mediaEl.removeAttribute('crossorigin');
         mediaEl.src = URL.createObjectURL(file);
         mediaEl.load();
         unlockMixer(file.name, file.type.startsWith('video/'));
@@ -1397,6 +1367,7 @@
         }
         try {
           const parsed = new URL(raw);
+          mediaEl.crossOrigin = 'anonymous';
           mediaEl.src = parsed.href;
           mediaEl.load();
           const isVid = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(parsed.pathname);
@@ -1444,6 +1415,7 @@
       }
 
       $('loadDemoBtn').addEventListener('click', () => {
+        mediaEl.removeAttribute('crossorigin');
         const blob = createDemoWavBlob();
         mediaEl.loop = false;
         mediaEl.src = URL.createObjectURL(blob);
@@ -1484,6 +1456,17 @@
         updatePlayUI();
       });
 
+      mediaEl.addEventListener('play', () => {
+        isPlaying = true;
+        updatePlayUI();
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      });
+
+      mediaEl.addEventListener('pause', () => {
+        isPlaying = false;
+        updatePlayUI();
+      });
+
       mediaEl.addEventListener('ended', () => {
         if (!mediaEl.loop) {
           isPlaying = false;
@@ -1514,9 +1497,6 @@
           $('boostSlider').value = 1;
           $('reverbSlider').value = 0.2;
           $('reverbDecaySlider').value = 2.6;
-          $('delayMixSlider').value = 0.15;
-          $('delayTimeSlider').value = 0.32;
-          $('delayFbSlider').value = 0.45;
           $('pitchSlider').value = 1;
           $('formantSlider').value = 0;
           $('eqLow').value = 0;
