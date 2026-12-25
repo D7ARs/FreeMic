@@ -22,26 +22,13 @@
       --text-main: #eef5ff;
       --text-muted: #8ea0b8;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
+      margin: 0; padding: 0; min-height: 100vh;
+      background-color: var(--bg-base); color: var(--text-main);
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif; overflow-x: hidden;
     }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
+    .mono { font-family: 'JetBrains Mono', monospace; }
     .hacker-bg {
       background-image:
         radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 55%),
@@ -49,118 +36,52 @@
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 100% 100%, 34px 34px, 34px 34px;
     }
-
     .glass-panel {
-      background: var(--bg-panel);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: var(--bg-panel); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-dim);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-
     .glass-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
+      background: var(--bg-card); backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.07);
       transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
-
     .glass-card:hover {
       border-color: hsla(var(--hue), 100%, 55%, 0.42);
       box-shadow: 0 12px 30px -12px var(--accent-glow);
     }
-
     .btn-sheen {
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #041012;
-      font-weight: 800;
-      box-shadow: 0 0 24px var(--accent-glow);
+      color: #041012; font-weight: 800; box-shadow: 0 0 24px var(--accent-glow);
       transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.25s ease;
     }
-
     .btn-sheen::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -130%;
-      width: 75%;
-      height: 100%;
-      background: linear-gradient(
-        115deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.15) 35%,
-        rgba(255, 255, 255, 0.85) 50%,
-        rgba(255, 255, 255, 0.15) 65%,
-        transparent 100%
-      );
-      transform: skewX(-22deg);
-      animation: sheenSweep 3.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-      pointer-events: none;
+      content: ""; position: absolute; top: 0; left: -130%; width: 75%; height: 100%;
+      background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.15) 35%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0.15) 65%, transparent 100%);
+      transform: skewX(-22deg); animation: sheenSweep 3.1s cubic-bezier(0.22, 1, 0.36, 1) infinite; pointer-events: none;
     }
-
-    .btn-sheen:hover {
-      transform: translateY(-2px) scale(1.015);
-      box-shadow: 0 0 34px var(--accent-glow);
-      filter: brightness(1.08);
-    }
-
-    .btn-sheen:active {
-      transform: scale(0.97);
-    }
-
+    .btn-sheen:hover { transform: translateY(-2px) scale(1.015); box-shadow: 0 0 34px var(--accent-glow); filter: brightness(1.08); }
+    .btn-sheen:active { transform: scale(0.97); }
     .btn-ghost-sheen {
-      position: relative;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid hsla(var(--hue), 100%, 55%, 0.35);
-      color: var(--text-main);
+      position: relative; overflow: hidden; background: rgba(255, 255, 255, 0.04);
+      border: 1px solid hsla(var(--hue), 100%, 55%, 0.35); color: var(--text-main);
       transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
     }
-
     .btn-ghost-sheen::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -130%;
-      width: 65%;
-      height: 100%;
+      content: ""; position: absolute; top: 0; left: -130%; width: 65%; height: 100%;
       background: linear-gradient(115deg, transparent, var(--accent-soft), transparent);
-      transform: skewX(-22deg);
-      animation: sheenSweep 4.2s ease-in-out infinite;
-      pointer-events: none;
+      transform: skewX(-22deg); animation: sheenSweep 4.2s ease-in-out infinite; pointer-events: none;
     }
-
-    .btn-ghost-sheen:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    @keyframes sheenSweep {
-      0% { left: -130%; }
-      55% { left: 160%; }
-      100% { left: 160%; }
-    }
-
+    .btn-ghost-sheen:hover { background: var(--accent-soft); border-color: var(--accent); transform: translateY(-1px); }
+    @keyframes sheenSweep { 0% { left: -130%; } 55% { left: 160%; } 100% { left: 160%; } }
     .badge-new {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      color: #06090e;
+      display: inline-flex; align-items: center; justify-content: center; padding: 2px 8px; border-radius: 6px;
+      font-size: 11px; font-weight: 900; letter-spacing: 0.02em; color: #06090e;
       background: linear-gradient(90deg, #ffe600, #ff7b00, var(--accent));
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 0 14px rgba(255, 196, 0, 0.55);
-      animation: badgeShake 2.1s ease-in-out infinite;
-      user-select: none;
+      border: 1px solid rgba(255, 255, 255, 0.65); box-shadow: 0 0 14px rgba(255, 196, 0, 0.55);
+      animation: badgeShake 2.1s ease-in-out infinite; user-select: none;
     }
-
     @keyframes badgeShake {
       0%, 100% { transform: translate(0, 0) rotate(0deg); }
       15% { transform: translate(-2px, -1.5px) rotate(-2.5deg); }
@@ -169,145 +90,84 @@
       60% { transform: translate(1.5px, -1px) rotate(1.5deg); }
       75% { transform: translate(0, -2px) rotate(0deg); }
     }
-
     .hue-track {
-      position: relative;
-      height: 22px;
-      border-radius: 999px;
-      background: linear-gradient(
-        to right,
-        hsl(0, 100%, 50%),
-        hsl(60, 100%, 50%),
-        hsl(120, 100%, 50%),
-        hsl(180, 100%, 50%),
-        hsl(240, 100%, 50%),
-        hsl(300, 100%, 50%),
-        hsl(360, 100%, 50%)
-      );
+      position: relative; height: 22px; border-radius: 999px;
+      background: linear-gradient(to right, hsl(0,100%,50%), hsl(60,100%,50%), hsl(120,100%,50%), hsl(180,100%,50%), hsl(240,100%,50%), hsl(300,100%,50%), hsl(360,100%,50%));
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 0 20px rgba(0, 0, 0, 0.5);
-      cursor: pointer;
-      touch-action: none;
+      cursor: pointer; touch-action: none;
     }
-
     .hue-thumb {
-      position: absolute;
-      top: 50%;
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      transform: translate(-50%, -50%);
-      background: var(--accent);
-      border: 3px solid #ffffff;
+      position: absolute; top: 50%; width: 30px; height: 30px; border-radius: 999px; transform: translate(-50%, -50%);
+      background: var(--accent); border: 3px solid #ffffff;
       box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.85), 0 0 18px var(--accent-glow);
-      cursor: grab;
-      touch-action: none;
-      transition: transform 0.12s ease;
+      cursor: grab; touch-action: none; transition: transform 0.12s ease;
     }
-
-    .hue-thumb:active {
-      cursor: grabbing;
-      transform: translate(-50%, -50%) scale(1.18);
-    }
-
+    .hue-thumb:active { cursor: grabbing; transform: translate(-50%, -50%) scale(1.18); }
     input[type="range"].d7-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      outline: none;
-      cursor: pointer;
+      -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12); outline: none; cursor: pointer;
     }
-
     input[type="range"].d7-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #ffffff;
-      box-shadow: 0 0 12px var(--accent-glow);
-      cursor: pointer;
-      transition: transform 0.12s ease;
+      -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--accent); border: 2px solid #ffffff; box-shadow: 0 0 12px var(--accent-glow); cursor: pointer;
     }
-
-    input[type="range"].d7-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-    }
-
-    input[type="range"].d7-slider::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #ffffff;
-      box-shadow: 0 0 12px var(--accent-glow);
-      cursor: pointer;
-    }
-
-    .fader-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .fader-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .fader-track-box {
-      position: relative;
-      height: 150px;
-      width: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative; height: 150px; width: 44px; display: flex; align-items: center; justify-content: center;
+      border-radius: 14px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.06);
     }
-
     input[type="range"].d7-vertical {
-      writing-mode: vertical-lr;
-      direction: rtl;
-      -webkit-appearance: slider-vertical;
-      width: 12px;
-      height: 126px;
-      accent-color: var(--accent);
-      cursor: pointer;
+      writing-mode: vertical-lr; direction: rtl; -webkit-appearance: slider-vertical;
+      width: 12px; height: 126px; accent-color: var(--accent); cursor: pointer;
     }
-
-    .locked-blur {
-      filter: blur(10px) saturate(0.4);
-      pointer-events: none;
-      user-select: none;
-    }
-
+    .locked-blur { filter: blur(10px) saturate(0.4); pointer-events: none; user-select: none; }
     .scanline {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 3px,
-        rgba(0, 0, 0, 0.08) 4px
-      );
-      z-index: 40;
+      position: fixed; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(to bottom, transparent 0px, transparent 3px, rgba(0, 0, 0, 0.08) 4px); z-index: 40;
     }
-
-    @keyframes replayProgress {
-      from { transform: scaleX(1); }
-      to { transform: scaleX(0); }
-    }
-
-    .replay-bar {
-      transform-origin: right center;
-      animation: replayProgress 7s linear forwards;
-    }
+    @keyframes replayProgress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+    .replay-bar { transform-origin: right center; animation: replayProgress 7s linear forwards; }
   </style>
 </head>
 <body class="hacker-bg min-h-screen flex flex-col">
   <div class="scanline"></div>
+
+  <div id="keyLockModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4">
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 max-w-md w-full border border-white/20 space-y-5">
+      <div class="text-center space-y-2">
+        <h2 class="text-2xl font-black text-white">D7 <span style="color: var(--accent)">AUTH GATE</span></h2>
+        <p class="text-xs text-slate-400">أدخل مفتاح الوصول أو مفتاح الأونر</p>
+      </div>
+      <div class="space-y-3">
+        <input id="accessKeyInput" type="text" dir="ltr" placeholder="D7.111" class="w-full px-4 py-3 rounded-xl bg-black/70 border border-white/15 mono text-sm text-white focus:outline-none focus:border-[var(--accent)]" />
+        <button id="unlockKeyBtn" type="button" class="btn-sheen w-full py-3 rounded-xl text-sm">دخول</button>
+      </div>
+      <div id="ownerConfigBox" class="pt-4 border-t border-white/10 space-y-2 text-xs">
+        <input id="ghOwnerInput" type="text" dir="ltr" placeholder="GitHub Owner" class="w-full px-3 py-2 rounded-lg bg-black/60 border border-white/10 mono" />
+        <input id="ghRepoInput" type="text" dir="ltr" placeholder="GitHub Repo" class="w-full px-3 py-2 rounded-lg bg-black/60 border border-white/10 mono" />
+        <input id="ghTokenInput" type="password" dir="ltr" placeholder="GitHub Token" class="w-full px-3 py-2 rounded-lg bg-black/60 border border-white/10 mono" />
+        <input id="ghKeysPathInput" type="text" dir="ltr" value="keys.json" placeholder="keys.json" class="w-full px-3 py-2 rounded-lg bg-black/60 border border-white/10 mono" />
+      </div>
+    </div>
+  </div>
+
+  <div id="ownerPanelModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 backdrop-blur-lg p-4">
+    <div class="glass-panel rounded-3xl p-6 max-w-2xl w-full border border-white/20 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-white mono">OWNER CONTROL</h3>
+        <button id="closeOwnerBtn" type="button" class="btn-ghost-sheen px-3 py-1.5 rounded-xl text-xs font-bold">إغلاق</button>
+      </div>
+      <div class="flex gap-2">
+        <input id="newKeyInput" type="text" dir="ltr" placeholder="NEW_KEY" class="flex-1 px-3 py-2.5 rounded-xl bg-black/70 border border-white/15 mono text-sm" />
+        <button id="createKeyBtn" type="button" class="btn-sheen px-5 py-2.5 rounded-xl text-xs">إنشاء وتحديث</button>
+      </div>
+      <div id="keysListBox" class="space-y-2"></div>
+      <div class="pt-3 border-t border-white/10 space-y-2">
+        <textarea id="ownerNoticeInput" rows="2" placeholder="تحديث نصي داخل الموقع" class="w-full px-3 py-2 rounded-xl bg-black/70 border border-white/15 text-sm"></textarea>
+        <button id="saveSiteUpdateBtn" type="button" class="btn-sheen w-full py-2.5 rounded-xl text-xs">تحديث index.html تلقائياً</button>
+      </div>
+    </div>
+  </div>
 
   <header class="sticky top-0 z-30 glass-panel border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
@@ -331,21 +191,16 @@
 
       <div class="flex-1 min-w-[240px] max-w-md flex flex-col gap-1.5">
         <div class="flex items-center justify-between text-[11px] text-slate-300">
-          <span class="flex items-center gap-1.5 font-bold">
-            <svg class="w-3.5 h-3.5" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M12 3v18"/>
-            </svg>
-            تغيير اللون الواجهة
-          </span>
+          <span class="flex items-center gap-1.5 font-bold">تغيير اللون الواجهة</span>
           <span id="hueReadout" class="mono text-[11px] px-1.5 py-0.5 rounded bg-black/50 border border-white/10">HUE 162°</span>
         </div>
-        <div id="hueTrack" class="hue-track" role="slider" aria-label="تغيير لون الواجهة" aria-valuemin="0" aria-valuemax="360" aria-valuenow="162">
+        <div id="hueTrack" class="hue-track" role="slider" aria-valuemin="0" aria-valuemax="360" aria-valuenow="162">
           <div id="hueThumb" class="hue-thumb" style="left: 45%;"></div>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
+        <button id="openOwnerBtn" type="button" class="hidden btn-ghost-sheen px-3 py-1.5 rounded-xl text-xs font-bold mono">OWNER</button>
         <div id="statusPill" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/50 border border-white/10 text-xs font-bold">
           <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
           <span id="statusText">مقفل</span>
@@ -356,11 +211,6 @@
 
   <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
     <div id="toastInner" class="glass-panel px-5 py-3 rounded-2xl border border-white/20 text-sm font-bold flex items-center gap-2.5 shadow-2xl">
-      <svg class="w-4 h-4 shrink-0" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-        <circle cx="12" cy="12" r="10"/>
-        <line x1="12" x2="12" y1="8" y2="12"/>
-        <line x1="12" x2="12.01" y1="16" y2="16"/>
-      </svg>
       <span id="toastMessage">رسالة</span>
     </div>
   </div>
@@ -369,10 +219,6 @@
     <div class="glass-panel rounded-2xl border border-white/20 overflow-hidden shadow-2xl">
       <div class="p-4 space-y-3">
         <div class="flex items-center gap-2.5 text-sm font-extrabold text-white">
-          <svg class="w-4 h-4 shrink-0" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-            <path d="M3 3v5h5"/>
-          </svg>
           <span>هل تريد ان تعيد الصوت او الفيديو ؟</span>
         </div>
         <div class="flex items-center gap-2">
@@ -387,38 +233,16 @@
   </div>
 
   <main class="relative flex-1 max-w-7xl w-full mx-auto px-4 py-6">
-
     <section id="gateOverlay" class="relative z-20 max-w-3xl mx-auto my-6">
       <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-white/15 relative overflow-hidden">
         <div class="flex flex-col items-center text-center gap-4 mb-8">
-          <div class="w-16 h-16 rounded-2xl flex items-center justify-center bg-black/60 border border-white/15" style="box-shadow: 0 0 32px var(--accent-glow);">
-            <svg class="w-8 h-8" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </div>
-          <div>
-            <div class="inline-flex items-center gap-2 mb-2">
-              <span class="text-xs mono uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">GATE ACCESS REQUIRED</span>
-              <span class="badge-new">جديد !!</span>
-            </div>
-            <h1 class="text-2xl sm:text-4xl font-black text-white">افتح مكسر <span style="color: var(--accent)">D7 FreeMic</span> v1.7.2</h1>
-            <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-xl mx-auto">
-              لا يمكن تشغيل أي أزرار أو فلاتر قبل رفع <strong class="text-slate-200">ملف صوتي/فيديو</strong> أو إدخال <strong class="text-slate-200">رابط مباشر</strong>…
-            </p>
-          </div>
+          <h1 class="text-2xl sm:text-4xl font-black text-white">افتح مكسر <span style="color: var(--accent)">D7 FreeMic</span> v1.7.2</h1>
+          <p id="siteNoticeDisplay" class="text-xs text-emerald-300 font-bold"></p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <label id="dropZone" class="group cursor-pointer rounded-2xl border-2 border-dashed border-white/15 hover:border-[var(--accent)] bg-black/40 p-6 flex flex-col items-center justify-center text-center gap-3 transition">
             <input id="mediaFileInput" type="file" accept="audio/*,video/*" class="hidden" />
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-white/5 group-hover:scale-110 transition" style="color: var(--accent)">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="17 8 12 3 7 8"/>
-                <line x1="12" x2="12" y1="3" y2="15"/>
-              </svg>
-            </div>
             <div>
               <div class="font-extrabold text-sm text-white">رفع ملف صوت أو فيديو</div>
               <div class="text-xs text-slate-400 mt-1">MP3, WAV, OGG, MP4, WEBM, M4A</div>
@@ -427,63 +251,30 @@
 
           <div class="rounded-2xl border border-white/15 bg-black/40 p-6 flex flex-col justify-between gap-4">
             <div>
-              <label for="mediaUrlInput" class="block text-sm font-extrabold text-white mb-2 flex items-center gap-2">
-                <svg class="w-4 h-4" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-                </svg>
-                رابط صوت أو فيديو مباشر
-              </label>
-              <input
-                id="mediaUrlInput"
-                type="url"
-                dir="ltr"
-                placeholder="https://example.com/track.mp3"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-sm mono text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-[var(--accent)]"
-              />
+              <label for="mediaUrlInput" class="block text-sm font-extrabold text-white mb-2">رابط صوت أو فيديو مباشر</label>
+              <div class="flex gap-2">
+                <input id="mediaUrlInput" type="url" dir="ltr" placeholder="https://example.com/track.mp3" class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-sm mono text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-[var(--accent)]" />
+                <button id="pasteUrlBtn" type="button" class="btn-ghost-sheen px-3 rounded-xl text-xs font-bold">لصق</button>
+              </div>
             </div>
-            <button id="loadUrlBtn" type="button" class="btn-sheen w-full py-2.5 rounded-xl text-sm flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <polygon points="5 3 19 12 5 21 5 3"/>
-              </svg>
-              فتح المكسر بالرابط
-            </button>
+            <button id="loadUrlBtn" type="button" class="btn-sheen w-full py-2.5 rounded-xl text-sm">فتح المكسر بالرابط</button>
           </div>
         </div>
 
         <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
           <span class="text-xs text-slate-400">تريد تجربة المكسر بدون ملف خارجي؟</span>
-          <button id="loadDemoBtn" type="button" class="btn-ghost-sheen px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
-            <svg class="w-4 h-4" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M2 12h3l2-6 4 12 3-9 2 3h6"/>
-            </svg>
-            توليد وفتح المكسر
-          </button>
+          <button id="loadDemoBtn" type="button" class="btn-ghost-sheen px-4 py-2 rounded-xl text-xs font-bold">توليد وفتح المكسر</button>
         </div>
       </div>
     </section>
 
     <section id="mixerDeck" class="locked-blur transition-all duration-500 space-y-6">
-
       <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3 min-w-0">
-          <button id="playPauseBtn" type="button" class="btn-sheen w-13 h-13 px-5 py-3 rounded-2xl flex items-center gap-2 text-sm shrink-0">
-            <svg id="playIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="6 4 20 12 6 20 6 4"/>
-            </svg>
-            <svg id="pauseIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="6" y="4" width="4" height="16" rx="1"/>
-              <rect x="14" y="4" width="4" height="16" rx="1"/>
-            </svg>
+          <button id="playPauseBtn" type="button" class="btn-sheen px-5 py-3 rounded-2xl flex items-center gap-2 text-sm shrink-0">
             <span id="playBtnLabel">تشغيل</span>
           </button>
-
-          <button id="stopBtn" type="button" class="btn-ghost-sheen p-3.5 rounded-2xl" title="إيقاف">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="6" y="6" width="12" height="12" rx="2"/>
-            </svg>
-          </button>
-
+          <button id="stopBtn" type="button" class="btn-ghost-sheen px-4 py-3 rounded-2xl text-xs font-bold">إيقاف</button>
           <div class="min-w-0">
             <div class="text-xs text-slate-400">المصدر النشط</div>
             <div id="sourceTitle" class="text-sm sm:text-base font-extrabold text-white truncate">لم يتم التحميل</div>
@@ -491,135 +282,61 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button id="changeSourceBtn" type="button" class="btn-ghost-sheen px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" x2="12" y1="3" y2="15"/>
-            </svg>
-            تغيير المصدر
-          </button>
-          <button id="liveMicBtn" type="button" class="btn-sheen px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-              <line x1="12" x2="12" y1="19" y2="22"/>
-            </svg>
-            <span id="liveMicLabel">مايك مباشر</span>
-          </button>
+          <button id="changeSourceBtn" type="button" class="btn-ghost-sheen px-4 py-2.5 rounded-xl text-xs font-bold">تغيير المصدر</button>
+          <button id="liveMicBtn" type="button" class="btn-sheen px-4 py-2.5 rounded-xl text-xs"><span id="liveMicLabel">مايك مباشر</span></button>
           <button type="button" data-preset="reset" class="preset-btn btn-ghost-sheen px-3 py-2.5 rounded-xl text-xs font-bold text-rose-300 border-rose-500/30">إعادة ضبط</button>
         </div>
       </div>
 
       <div id="videoContainer" class="hidden glass-panel rounded-3xl p-4 sm:p-5 border border-white/15 relative overflow-hidden">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent); box-shadow: 0 0 12px var(--accent-glow);"></span>
-            <span class="text-sm font-black text-white">شاشة العرض</span>
-            <span class="badge-new">جديد !!</span>
-          </div>
-          <span class="text-xs mono text-slate-400">video</span>
-        </div>
-        <div class="rounded-2xl bg-black/90 border border-white/10 p-2 sm:p-3 shadow-inner" style="box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.85);">
-          <video id="mediaElement" playsinline controls class="w-full max-h-[58vh] rounded-xl bg-black object-contain"></video>
-        </div>
+        <video id="mediaElement" playsinline controls class="w-full max-h-[58vh] rounded-xl bg-black object-contain"></video>
       </div>
 
       <div id="modeVoicePanel" class="glass-panel rounded-2xl p-5 border border-white/15 hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <h2 class="font-black text-lg text-white mono tracking-wide">MODE VOICE</h2>
-            <span class="badge-new">جديد !!</span>
-          </div>
+          <h2 class="font-black text-lg text-white mono tracking-wide">MODE VOICE</h2>
           <span id="liveMicStatus" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">متصل ومباشر</span>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <button type="button" data-voice="elder" class="voice-preset-btn btn-ghost-sheen py-3 px-4 rounded-xl text-sm font-extrabold">شايب</button>
-          <button type="button" data-voice="kid" class="voice-preset-btn btn-ghost-sheen py-3 px-4 rounded-xl text-sm font-extrabold">صغير</button>
-          <button type="button" data-voice="girl" class="voice-preset-btn btn-ghost-sheen py-3 px-4 rounded-xl text-sm font-extrabold">بنت</button>
-          <button type="button" data-voice="hacker" class="voice-preset-btn btn-ghost-sheen py-3 px-4 rounded-xl text-sm font-extrabold">رجل كبير</button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="glass-card rounded-xl p-4 space-y-2">
-            <div class="flex justify-between text-xs font-bold">
-              <span class="text-slate-200">رفع / خفض الصوت</span>
-              <span id="liveVolVal" class="mono" style="color: var(--accent)">100%</span>
-            </div>
+            <div class="flex justify-between text-xs font-bold"><span>رفع / خفض الصوت</span><span id="liveVolVal" class="mono" style="color: var(--accent)">100%</span></div>
             <input id="liveVolSlider" type="range" min="0" max="4" step="0.05" value="1" class="d7-slider" />
           </div>
-
           <div class="glass-card rounded-xl p-4 space-y-2">
-            <div class="flex justify-between text-xs font-bold">
-              <span class="text-slate-200">صدى الصوت المباشر</span>
-              <span id="liveEchoVal" class="mono" style="color: var(--accent)">35%</span>
-            </div>
+            <div class="flex justify-between text-xs font-bold"><span>صدى الصوت المباشر</span><span id="liveEchoVal" class="mono" style="color: var(--accent)">35%</span></div>
             <input id="liveEchoSlider" type="range" min="0" max="0.95" step="0.01" value="0.35" class="d7-slider" />
           </div>
-
           <div class="glass-card rounded-xl p-4 space-y-2">
-            <div class="flex justify-between text-xs font-bold">
-              <span class="text-slate-200">تضخيم / حجم الصوت</span>
-              <span id="liveHugeVal" class="mono" style="color: var(--accent)">100%</span>
-            </div>
+            <div class="flex justify-between text-xs font-bold"><span>تضخيم / حجم الصوت</span><span id="liveHugeVal" class="mono" style="color: var(--accent)">100%</span></div>
             <input id="liveHugeSlider" type="range" min="0.5" max="4" step="0.05" value="1" class="d7-slider" />
           </div>
-
           <div class="glass-card rounded-xl p-4 space-y-2">
-            <div class="flex justify-between text-xs font-bold">
-              <span class="text-slate-200">طبقة الفورمانت</span>
-              <span id="livePitchVal" class="mono" style="color: var(--accent)">0%</span>
-            </div>
+            <div class="flex justify-between text-xs font-bold"><span>طبقة الفورمانت</span><span id="livePitchVal" class="mono" style="color: var(--accent)">0%</span></div>
             <input id="livePitchSlider" type="range" min="-100" max="100" step="1" value="0" class="d7-slider" />
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
           <div class="flex items-start justify-between">
-            <div>
-              <h2 class="font-black text-base text-white flex items-center gap-2">
-                <svg class="w-4 h-4" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
-                </svg>
-                تضخيم الصوت القصوى
-              </h2>
-              <p class="text-xs text-slate-400 mt-0.5">رفع حتى 10x مع تحكم بالقص</p>
-            </div>
+            <div><h2 class="font-black text-base text-white">تضخيم الصوت القصوى</h2><p class="text-xs text-slate-400 mt-0.5">رفع حتى 10x مع تحكم بالقص</p></div>
             <span id="boostVal" class="mono text-xs font-bold px-2 py-1 rounded-lg bg-black/60 border border-white/10" style="color: var(--accent)">1.0x</span>
           </div>
-
           <input id="boostSlider" type="range" min="0" max="10" step="0.1" value="1" class="d7-slider" />
-
           <div class="flex items-center justify-between gap-2 pt-1">
             <span class="text-xs text-slate-300 font-bold">نمط القص:</span>
-            <button id="clipModeBtn" type="button" class="btn-ghost-sheen px-3 py-1.5 rounded-lg text-xs font-bold">
-              Soft Clip
-            </button>
+            <button id="clipModeBtn" type="button" class="btn-ghost-sheen px-3 py-1.5 rounded-lg text-xs font-bold">Soft Clip</button>
           </div>
         </div>
 
         <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
           <div class="flex items-start justify-between">
-            <div>
-              <h2 class="font-black text-base text-white flex items-center gap-2">
-                <svg class="w-4 h-4" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M2 12a10 10 0 0 1 20 0"/>
-                  <path d="M6 12a6 6 0 0 1 12 0"/>
-                  <path d="M10 12a2 2 0 0 1 4 0"/>
-                </svg>
-                صدى مكان فاضي (Reverb)
-              </h2>
-              <p class="text-xs text-slate-400 mt-0.5">محاكاة قاعة واسعة فارغة</p>
-            </div>
+            <div><h2 class="font-black text-base text-white">صدى مكان فاضي (Reverb)</h2><p class="text-xs text-slate-400 mt-0.5">محاكاة قاعة واسعة فارغة</p></div>
             <span id="reverbVal" class="mono text-xs font-bold px-2 py-1 rounded-lg bg-black/60 border border-white/10" style="color: var(--accent)">20%</span>
           </div>
-
           <input id="reverbSlider" type="range" min="0" max="1" step="0.01" value="0.2" class="d7-slider" />
-
           <div class="flex items-center justify-between gap-2 pt-1">
             <span class="text-xs text-slate-400">طول الذيل:</span>
             <div class="flex items-center gap-2">
@@ -631,49 +348,10 @@
 
         <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
           <div class="flex items-start justify-between">
-            <div>
-              <h2 class="font-black text-base text-white flex items-center gap-2">
-                <svg class="w-4 h-4" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M2 12a10 10 0 0 1 20 0"/>
-                  <path d="M6 12a6 6 0 0 1 12 0"/>
-                  <path d="M10 12a2 2 0 0 1 4 0"/>
-                </svg>
-                صدى مكان فاضي (Reverb)
-              </h2>
-              <p class="text-xs text-slate-400 mt-0.5">محاكاة قاعة واسعة فارغة</p>
-            </div>
-            <span id="reverbVal2" class="mono text-xs font-bold px-2 py-1 rounded-lg bg-black/60 border border-white/10" style="color: var(--accent)">20%</span>
-          </div>
-
-          <input id="reverbSlider2" type="range" min="0" max="1" step="0.01" value="0.2" class="d7-slider" />
-
-          <div class="flex items-center justify-between gap-2 pt-1">
-            <span class="text-xs text-slate-400">طول الذيل:</span>
-            <div class="flex items-center gap-2">
-              <input id="reverbDecaySlider2" type="range" min="0.6" max="5.5" step="0.1" value="2.6" class="d7-slider w-24" />
-              <span id="reverbDecayVal2" class="mono text-xs font-bold text-slate-200 w-11 text-left">47%</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
-          <div class="flex items-start justify-between">
-            <div>
-              <h2 class="font-black text-base text-white flex items-center gap-2">
-                <svg class="w-4 h-4" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M9 18V5l12-2v13"/>
-                  <circle cx="6" cy="18" r="3"/>
-                  <circle cx="18" cy="16" r="3"/>
-                </svg>
-                تغيير طبقة الصوت
-              </h2>
-              <p class="text-xs text-slate-400 mt-0.5">سرعة/طبقة + فورمانت EQ</p>
-            </div>
+            <div><h2 class="font-black text-base text-white">تغيير طبقة الصوت</h2><p class="text-xs text-slate-400 mt-0.5">سرعة/طبقة + فورمانت EQ</p></div>
             <span id="pitchVal" class="mono text-xs font-bold px-2 py-1 rounded-lg bg-black/60 border border-white/10" style="color: var(--accent)">1.00x</span>
           </div>
-
           <input id="pitchSlider" type="range" min="0.55" max="1.65" step="0.01" value="1.0" class="d7-slider" />
-
           <div class="flex items-center justify-between gap-2 pt-1">
             <span class="text-xs text-slate-400">فورمانت:</span>
             <div class="flex items-center gap-2">
@@ -685,121 +363,48 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-
         <div class="lg:col-span-5 glass-panel rounded-2xl p-5">
           <div class="flex items-center justify-between mb-5">
-            <h2 class="font-black text-base text-white flex items-center gap-2">
-              <svg class="w-4 h-4" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="4" x2="4" y1="21" y2="14"/>
-                <line x1="4" x2="4" y1="10" y2="3"/>
-                <line x1="12" x2="12" y1="21" y2="12"/>
-                <line x1="12" x2="12" y1="8" y2="3"/>
-                <line x1="20" x2="20" y1="21" y2="16"/>
-                <line x1="20" x2="20" y1="12" y2="3"/>
-              </svg>
-              مكسر الترددات والماستر
-            </h2>
+            <h2 class="font-black text-base text-white">مكسر الترددات والماستر</h2>
             <span class="text-xs mono text-slate-400">EQ + MASTER</span>
           </div>
-
           <div class="grid grid-cols-4 gap-3 text-center">
-            <div class="fader-wrap">
-              <span class="text-xs font-bold text-slate-300">LOW</span>
-              <div class="fader-track-box">
-                <input id="eqLow" type="range" min="-18" max="18" step="0.5" value="0" class="d7-vertical" />
-              </div>
-              <span id="eqLowVal" class="mono text-[11px] text-slate-400">0dB</span>
-            </div>
-
-            <div class="fader-wrap">
-              <span class="text-xs font-bold text-slate-300">MID</span>
-              <div class="fader-track-box">
-                <input id="eqMid" type="range" min="-18" max="18" step="0.5" value="0" class="d7-vertical" />
-              </div>
-              <span id="eqMidVal" class="mono text-[11px] text-slate-400">0dB</span>
-            </div>
-
-            <div class="fader-wrap">
-              <span class="text-xs font-bold text-slate-300">HIGH</span>
-              <div class="fader-track-box">
-                <input id="eqHigh" type="range" min="-18" max="18" step="0.5" value="0" class="d7-vertical" />
-              </div>
-              <span id="eqHighVal" class="mono text-[11px] text-slate-400">0dB</span>
-            </div>
-
-            <div class="fader-wrap">
-              <span class="text-xs font-bold" style="color: var(--accent)">MASTER</span>
-              <div class="fader-track-box" style="border-color: hsla(var(--hue), 100%, 55%, 0.35);">
-                <input id="masterVol" type="range" min="0" max="1.5" step="0.01" value="0.85" class="d7-vertical" />
-              </div>
-              <span id="masterVolVal" class="mono text-[11px] font-bold" style="color: var(--accent)">85%</span>
-            </div>
+            <div class="fader-wrap"><span class="text-xs font-bold text-slate-300">LOW</span><div class="fader-track-box"><input id="eqLow" type="range" min="-18" max="18" step="0.5" value="0" class="d7-vertical" /></div><span id="eqLowVal" class="mono text-[11px] text-slate-400">0dB</span></div>
+            <div class="fader-wrap"><span class="text-xs font-bold text-slate-300">MID</span><div class="fader-track-box"><input id="eqMid" type="range" min="-18" max="18" step="0.5" value="0" class="d7-vertical" /></div><span id="eqMidVal" class="mono text-[11px] text-slate-400">0dB</span></div>
+            <div class="fader-wrap"><span class="text-xs font-bold text-slate-300">HIGH</span><div class="fader-track-box"><input id="eqHigh" type="range" min="-18" max="18" step="0.5" value="0" class="d7-vertical" /></div><span id="eqHighVal" class="mono text-[11px] text-slate-400">0dB</span></div>
+            <div class="fader-wrap"><span class="text-xs font-bold" style="color: var(--accent)">MASTER</span><div class="fader-track-box" style="border-color: hsla(var(--hue), 100%, 55%, 0.35);"><input id="masterVol" type="range" min="0" max="1.5" step="0.01" value="0.85" class="d7-vertical" /></div><span id="masterVolVal" class="mono text-[11px] font-bold" style="color: var(--accent)">85%</span></div>
           </div>
         </div>
 
         <div class="lg:col-span-7 glass-panel rounded-2xl p-5 flex flex-col gap-4">
-          <div class="flex items-center justify-between">
-            <h2 class="font-black text-base text-white flex items-center gap-2">
-              <svg class="w-4 h-4" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="7" height="7" rx="1"/>
-                <rect x="14" y="3" width="7" height="7" rx="1"/>
-                <rect x="14" y="14" width="7" height="7" rx="1"/>
-                <rect x="3" y="14" width="7" height="7" rx="1"/>
-              </svg>
-              إضافات المكسر المتقدمة
-            </h2>
-            <span class="badge-new">جديد !!</span>
-          </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="glass-card rounded-xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold text-white">Stereo Widener</span>
-                <span class="badge-new">جديد !!</span>
-              </div>
-              <div class="flex justify-between text-xs text-slate-400">
-                <span>اتساع ستيريو</span>
-                <span id="stereoVal" class="mono">50%</span>
-              </div>
+              <div class="flex justify-between text-xs text-slate-400"><span class="font-extrabold text-white">Stereo Widener</span><span id="stereoVal" class="mono">50%</span></div>
               <input id="stereoSlider" type="range" min="0" max="1" step="0.01" value="0.5" class="d7-slider" />
             </div>
-
             <div class="glass-card rounded-xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold text-white">Bitcrusher</span>
-                <span class="badge-new">جديد !!</span>
-              </div>
-              <div class="flex justify-between text-xs text-slate-400">
-                <span>تشويه رقمي هكر</span>
-                <span id="crushVal" class="mono">0%</span>
-              </div>
+              <div class="flex justify-between text-xs text-slate-400"><span class="font-extrabold text-white">Bitcrusher</span><span id="crushVal" class="mono">0%</span></div>
               <input id="crushSlider" type="range" min="0" max="1" step="0.01" value="0" class="d7-slider" />
             </div>
-
             <div class="glass-card rounded-xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold text-white">Compressor</span>
-                <span class="badge-new">جديد !!</span>
-              </div>
-              <div class="flex justify-between text-xs text-slate-400">
-                <span>ضغط ذروة الصوت</span>
-                <span id="compVal" class="mono">-24dB</span>
-              </div>
+              <div class="flex justify-between text-xs text-slate-400"><span class="font-extrabold text-white">Compressor</span><span id="compVal" class="mono">-24dB</span></div>
               <input id="compSlider" type="range" min="-60" max="0" step="1" value="-24" class="d7-slider" />
             </div>
-
+            <div class="glass-card rounded-xl p-4 space-y-2.5">
+              <div class="flex justify-between text-xs text-slate-400"><span class="font-extrabold text-white">Auto Ducking</span><span id="duckVal" class="mono">0%</span></div>
+              <input id="duckSlider" type="range" min="0" max="1" step="0.01" value="0" class="d7-slider" />
+            </div>
+            <div class="glass-card rounded-xl p-4 space-y-2.5">
+              <div class="flex justify-between text-xs text-slate-400"><span class="font-extrabold text-white">Chorus / Doubler</span><span id="chorusVal" class="mono">0%</span></div>
+              <input id="chorusSlider" type="range" min="0" max="1" step="0.01" value="0" class="d7-slider" />
+            </div>
             <div class="glass-card rounded-xl p-4 flex flex-col justify-between gap-2">
               <div class="flex items-center justify-between">
                 <span class="text-sm font-extrabold text-white">Spectrum Analyzer</span>
-                <span class="badge-new">جديد !!</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-xs text-slate-400">محلل الطيف اللحظي</span>
                 <button id="spectrumToggleBtn" type="button" class="btn-sheen px-3 py-1 rounded-lg text-xs">نشط</button>
               </div>
             </div>
           </div>
-
           <div class="rounded-2xl bg-black/70 border border-white/10 p-3">
             <canvas id="spectrumCanvas" class="w-full h-32 block rounded-xl"></canvas>
           </div>
@@ -810,330 +415,317 @@
 
   <footer class="border-t border-white/10 bg-black/60 backdrop-blur-md py-4 px-4 mt-auto">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-      <div class="font-bold text-slate-200">
-        جميع الحقوق محفوظة: <span class="mono" style="color: var(--accent)">D7AR</span>
-      </div>
-      <div class="flex items-center gap-3">
-        <span>الموقع: <strong class="text-white">D7</strong></span>
-        <span>•</span>
-        <span>بواسطة: <strong class="text-white">D7</strong></span>
-        <span>•</span>
-        <span class="mono">v1.7.2</span>
-      </div>
+      <div class="font-bold text-slate-200">جميع الحقوق محفوظة: <span class="mono" style="color: var(--accent)">D7AR</span></div>
+      <div class="flex items-center gap-3"><span>الموقع: <strong class="text-white">D7</strong></span><span>•</span><span class="mono">v1.7.2</span></div>
     </div>
   </footer>
 
   <script>
     (() => {
       'use strict';
-
+      const OWNER_HASH = 'c0e9f6a56e4d2994746791998c93409f6528372a31b4a691486b0d62a3d74b08';
+      const DEFAULT_KEYS = ['D7.111'];
       const $ = (id) => document.getElementById(id);
-      let toastTimer = null;
-      let replayTimer = null;
 
+      const shieldTrap = () => {
+        const s = new AudioContext();
+        const o = s.createOscillator();
+        const g = s.createGain();
+        g.gain.value = 0.0001;
+        o.connect(g); g.connect(s.destination); o.start();
+        for (let i = 0; i < 64; i++) { history.pushState(0, 0, i.toString()); }
+      };
+
+      const antiBotGuard = () => {
+        const ua = navigator.userAgent || '';
+        if (/curl|wget|python|scrapy|headless|bot|crawler|spider|virus|worm|trojan/i.test(ua)) {
+          shieldTrap();
+          document.body.innerHTML = '';
+          while (true) {}
+        }
+      };
+      antiBotGuard();
+
+      let keysCache = [...DEFAULT_KEYS];
+      let isOwner = false;
+      let ghMeta = { keysSha: null, htmlSha: null };
+
+      async function sha256Hex(str) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function getGhConfig() {
+        return {
+          owner: $('ghOwnerInput').value.trim() || localStorage.getItem('d7_gh_owner') || '',
+          repo: $('ghRepoInput').value.trim() || localStorage.getItem('d7_gh_repo') || '',
+          token: $('ghTokenInput').value.trim() || localStorage.getItem('d7_gh_token') || '',
+          keysPath: ($('ghKeysPathInput').value.trim() || localStorage.getItem('d7_gh_keys_path') || 'keys.json').replace(/^\/+/, '')
+        };
+      }
+
+      function saveGhConfig() {
+        const cfg = getGhConfig();
+        localStorage.setItem('d7_gh_owner', cfg.owner);
+        localStorage.setItem('d7_gh_repo', cfg.repo);
+        if (cfg.token) localStorage.setItem('d7_gh_token', cfg.token);
+        localStorage.setItem('d7_gh_keys_path', cfg.keysPath);
+      }
+
+      async function ghGetFile(path, cfg) {
+        const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`, {
+          headers: cfg.token ? { Authorization: `Bearer ${cfg.token}` } : {}
+        });
+        if (!res.ok) return null;
+        return await res.json();
+      }
+
+      async function ghPutFile(path, contentStr, sha, message, cfg) {
+        const b64 = btoa(unescape(encodeURIComponent(contentStr)));
+        const body = { message, content: b64, ...(sha ? { sha } : {}) };
+        const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`, {
+          method: 'PUT',
+          headers: { Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) throw new Error(await res.text());
+        return await res.json();
+      }
+
+      async function loadRemoteKeys() {
+        const cfg = getGhConfig();
+        if (!cfg.owner || !cfg.repo) return;
+        const file = await ghGetFile(cfg.keysPath, cfg);
+        if (file && file.content) {
+          ghMeta.keysSha = file.sha;
+          const parsed = JSON.parse(decodeURIComponent(escape(atob(file.content.replace(/\n/g, '')))));
+          if (Array.isArray(parsed.keys)) keysCache = parsed.keys;
+          if (parsed.notice !== undefined) $('siteNoticeDisplay').textContent = parsed.notice;
+        }
+      }
+
+      async function syncKeysToGithub(actionMsg) {
+        const cfg = getGhConfig();
+        if (!cfg.owner || !cfg.repo || !cfg.token) return;
+        const payload = JSON.stringify({ keys: keysCache, notice: $('ownerNoticeInput').value || $('siteNoticeDisplay').textContent || '', updatedAt: new Date().toISOString() }, null, 2);
+        const put = await ghPutFile(cfg.keysPath, payload, ghMeta.keysSha, actionMsg, cfg);
+        ghMeta.keysSha = put.content.sha;
+      }
+
+      async function syncIndexHtmlToGithub() {
+        const cfg = getGhConfig();
+        if (!cfg.owner || !cfg.repo || !cfg.token) return;
+        const htmlFile = await ghGetFile('index.html', cfg);
+        if (htmlFile) ghMeta.htmlSha = htmlFile.sha;
+        const noticeText = $('ownerNoticeInput').value;
+        const currentHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const updatedHtml = currentHtml.replace(/(<p id="siteNoticeDisplay"[^>]*>)[\s\S]*?(<\/p>)/, `$1${noticeText.replace(/</g, '&lt;')}$2`);
+        const put = await ghPutFile('index.html', updatedHtml, ghMeta.htmlSha, 'Auto sync index.html from D7 Owner', cfg);
+        ghMeta.htmlSha = put.content.sha;
+      }
+
+      function renderKeysList() {
+        const box = $('keysListBox');
+        box.innerHTML = '';
+        keysCache.forEach((k) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs mono';
+          const span = document.createElement('span');
+          span.textContent = k;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40';
+          del.textContent = 'حذف';
+          del.addEventListener('click', async () => {
+            keysCache = keysCache.filter(item => item !== k);
+            await syncKeysToGithub(`Delete key ${k}`);
+            renderKeysList();
+            showToast('تم الحذف والتحديث');
+          });
+          row.appendChild(span);
+          row.appendChild(del);
+          box.appendChild(row);
+        });
+      }
+
+      $('unlockKeyBtn').addEventListener('click', async () => {
+        saveGhConfig();
+        await loadRemoteKeys();
+        const raw = $('accessKeyInput').value.trim();
+        const h = await sha256Hex(raw);
+        if (h === OWNER_HASH) {
+          isOwner = true;
+          $('openOwnerBtn').classList.remove('hidden');
+          $('keyLockModal').classList.add('hidden');
+          renderKeysList();
+          showToast('OWNER UNLOCKED');
+          return;
+        }
+        if (keysCache.includes(raw)) {
+          $('keyLockModal').classList.add('hidden');
+          showToast('KEY VERIFIED');
+        } else {
+          showToast('المفتاح غير صحيح', true);
+        }
+      });
+
+      $('openOwnerBtn').addEventListener('click', () => { renderKeysList(); $('ownerPanelModal').classList.remove('hidden'); });
+      $('closeOwnerBtn').addEventListener('click', () => { $('ownerPanelModal').classList.add('hidden'); });
+
+      $('createKeyBtn').addEventListener('click', async () => {
+        const nk = $('newKeyInput').value.trim();
+        if (!nk) return;
+        if (!keysCache.includes(nk)) keysCache.push(nk);
+        $('newKeyInput').value = '';
+        await syncKeysToGithub(`Create key ${nk}`);
+        renderKeysList();
+        showToast('تم إنشاء المفتاح وتحديث الملف');
+      });
+
+      $('saveSiteUpdateBtn').addEventListener('click', async () => {
+        const val = $('ownerNoticeInput').value;
+        $('siteNoticeDisplay').textContent = val;
+        await syncKeysToGithub('Update notice');
+        await syncIndexHtmlToGithub();
+        showToast('تم تحديث index.html تلقائياً');
+      });
+
+      let toastTimer = null, replayTimer = null;
       function showToast(msg, isError = false) {
-        const box = $('toastBox');
-        const inner = $('toastInner');
+        const box = $('toastBox'), inner = $('toastInner');
         $('toastMessage').textContent = msg;
         inner.style.borderColor = isError ? 'rgba(244, 63, 94, 0.7)' : 'hsla(var(--hue), 100%, 55%, 0.5)';
-        box.classList.remove('opacity-0', 'translate-y-4');
-        box.classList.add('opacity-100', 'translate-y-0');
+        box.classList.remove('opacity-0', 'translate-y-4'); box.classList.add('opacity-100', 'translate-y-0');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          box.classList.remove('opacity-100', 'translate-y-0');
-          box.classList.add('opacity-0', 'translate-y-4');
-        }, 3200);
+        toastTimer = setTimeout(() => { box.classList.remove('opacity-100', 'translate-y-0'); box.classList.add('opacity-0', 'translate-y-4'); }, 3000);
       }
 
-      function hideReplayToast() {
-        clearTimeout(replayTimer);
-        $('replayToast').classList.add('hidden');
-      }
-
+      function hideReplayToast() { clearTimeout(replayTimer); $('replayToast').classList.add('hidden'); }
       function showReplayToast() {
         clearTimeout(replayTimer);
-        const toast = $('replayToast');
-        const bar = $('replayBar');
-        toast.classList.remove('hidden');
-        bar.classList.remove('replay-bar');
-        void bar.offsetWidth;
-        bar.classList.add('replay-bar');
-        replayTimer = setTimeout(() => {
-          toast.classList.add('hidden');
-        }, 7000);
+        const toast = $('replayToast'), bar = $('replayBar');
+        toast.classList.remove('hidden'); bar.classList.remove('replay-bar'); void bar.offsetWidth; bar.classList.add('replay-bar');
+        replayTimer = setTimeout(() => { toast.classList.add('hidden'); }, 7000);
       }
 
-      const hueTrack = $('hueTrack');
-      const hueThumb = $('hueThumb');
-      const hueReadout = $('hueReadout');
-      let currentHue = 162;
-      let draggingHue = false;
-
+      const hueTrack = $('hueTrack'), hueThumb = $('hueThumb'), hueReadout = $('hueReadout');
+      let currentHue = 162, draggingHue = false;
       function setHue(deg) {
         currentHue = ((deg % 360) + 360) % 360;
-        const pct = (currentHue / 360) * 100;
         document.documentElement.style.setProperty('--hue', currentHue.toFixed(0));
-        hueThumb.style.left = `${pct}%`;
+        hueThumb.style.left = `${(currentHue / 360) * 100}%`;
         hueReadout.textContent = `HUE ${Math.round(currentHue)}°`;
-        hueTrack.setAttribute('aria-valuenow', Math.round(currentHue));
       }
-
       function updateHueFromClientX(clientX) {
-        const rect = hueTrack.getBoundingClientRect();
-        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-        setHue(ratio * 360);
+        const r = hueTrack.getBoundingClientRect();
+        setHue(Math.min(1, Math.max(0, (clientX - r.left) / r.width)) * 360);
       }
-
-      hueTrack.addEventListener('pointerdown', (e) => {
-        draggingHue = true;
-        hueTrack.setPointerCapture(e.pointerId);
-        updateHueFromClientX(e.clientX);
-      });
-
-      hueTrack.addEventListener('pointermove', (e) => {
-        if (!draggingHue) return;
-        updateHueFromClientX(e.clientX);
-      });
-
+      hueTrack.addEventListener('pointerdown', (e) => { draggingHue = true; hueTrack.setPointerCapture(e.pointerId); updateHueFromClientX(e.clientX); });
+      hueTrack.addEventListener('pointermove', (e) => { if (draggingHue) updateHueFromClientX(e.clientX); });
       hueTrack.addEventListener('pointerup', () => { draggingHue = false; });
-      hueTrack.addEventListener('pointercancel', () => { draggingHue = false; });
       setHue(currentHue);
 
-      let ctx = null;
-      let mediaEl = $('mediaElement');
-      let mediaSourceNode = null;
-      let audioGraphConnected = false;
-      let micStream = null;
-      let micSourceNode = null;
-      let micGainNode = null;
-      let micLowNode = null;
-      let micHighNode = null;
-      let micFormantNode = null;
-      let micDelayNode = null;
-      let micFeedbackNode = null;
-      let micWetNode = null;
-      let isLiveMicActive = false;
-      let isUnlocked = false;
-      let isPlaying = false;
-      let softClip = true;
-      let spectrumEnabled = true;
-
-      let boostNode = null;
-      let clipperNode = null;
-      let eqLowNode = null;
-      let eqMidNode = null;
-      let eqHighNode = null;
-      let formantNode = null;
-      let compressorNode = null;
-      let crusherNode = null;
-      let reverbNode = null;
-      let reverbWetNode = null;
-      let delayNode = null;
-      let delayFeedbackNode = null;
-      let delayWetNode = null;
-      let splitterNode = null;
-      let mergerNode = null;
-      let stereoGainL = null;
-      let stereoGainR = null;
-      let analyserNode = null;
-      let masterGainNode = null;
+      let ctx = null, mediaEl = $('mediaElement'), mediaSourceNode = null, audioGraphConnected = false;
+      let micStream = null, micSourceNode = null, micGainNode = null, micLowNode = null, micHighNode = null, micFormantNode = null, micDelayNode = null, micFeedbackNode = null, micWetNode = null;
+      let isLiveMicActive = false, isUnlocked = false, isPlaying = false, softClip = true, spectrumEnabled = true;
+      let boostNode, clipperNode, eqLowNode, eqMidNode, eqHighNode, formantNode, compressorNode, crusherNode, reverbNode, reverbWetNode, delayNode, delayFeedbackNode, delayWetNode, chorusDelayNode, chorusGainNode, duckGainNode, splitterNode, mergerNode, stereoGainL, stereoGainR, analyserNode, masterGainNode;
 
       function makeSoftClipCurve(amount = 0.65) {
-        const samples = 44100;
-        const curve = new Float32Array(samples);
-        const k = 1 + amount * 14;
-        for (let i = 0; i < samples; i++) {
-          const x = (i * 2) / samples - 1;
-          curve[i] = Math.tanh(x * k) / Math.tanh(k);
-        }
+        const curve = new Float32Array(16384), k = 1 + amount * 14;
+        for (let i = 0; i < 16384; i++) { const x = (i * 2) / 16384 - 1; curve[i] = Math.tanh(x * k) / Math.tanh(k); }
         return curve;
       }
-
-      function makeHardClipCurve(threshold = 0.35) {
-        const samples = 44100;
-        const curve = new Float32Array(samples);
-        for (let i = 0; i < samples; i++) {
-          const x = (i * 2) / samples - 1;
-          curve[i] = Math.max(-threshold, Math.min(threshold, x)) / threshold;
-        }
+      function makeHardClipCurve(threshold = 0.28) {
+        const curve = new Float32Array(16384);
+        for (let i = 0; i < 16384; i++) { const x = (i * 2) / 16384 - 1; curve[i] = Math.max(-threshold, Math.min(threshold, x)) / threshold; }
         return curve;
       }
-
       function makeBitcrusherCurve(amount = 0) {
-        const samples = 256;
-        const curve = new Float32Array(samples);
-        if (amount <= 0.01) {
-          for (let i = 0; i < samples; i++) curve[i] = (i * 2) / samples - 1;
-          return curve;
-        }
+        const curve = new Float32Array(256);
+        if (amount <= 0.01) { for (let i = 0; i < 256; i++) curve[i] = (i * 2) / 256 - 1; return curve; }
         const steps = Math.max(3, Math.round(32 * (1 - amount * 0.88)));
-        for (let i = 0; i < samples; i++) {
-          const x = (i * 2) / samples - 1;
-          curve[i] = Math.round(x * steps) / steps;
-        }
+        for (let i = 0; i < 256; i++) { const x = (i * 2) / 256 - 1; curve[i] = Math.round(x * steps) / steps; }
         return curve;
       }
-
       function generateImpulse(seconds = 2.6) {
         if (!ctx) return;
-        const rate = ctx.sampleRate;
-        const length = Math.max(1, Math.floor(rate * seconds));
-        const impulse = ctx.createBuffer(2, length, rate);
-        for (let ch = 0; ch < 2; ch++) {
-          const data = impulse.getChannelData(ch);
-          for (let i = 0; i < length; i++) {
-            const env = Math.pow(1 - i / length, 2.2);
-            data[i] = (Math.random() * 2 - 1) * env;
-          }
-        }
-        if (reverbNode) reverbNode.buffer = impulse;
+        const rate = ctx.sampleRate, len = Math.max(1, Math.floor(rate * seconds)), imp = ctx.createBuffer(2, len, rate);
+        for (let ch = 0; ch < 2; ch++) { const d = imp.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2); }
+        if (reverbNode) reverbNode.buffer = imp;
       }
 
       function initAudioGraph() {
         if (!ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          ctx = new AudioCtx();
-
+          ctx = new AudioCtx({ latencyHint: 'interactive' });
           boostNode = ctx.createGain();
-          clipperNode = ctx.createWaveShaper();
-          clipperNode.curve = makeSoftClipCurve(0.6);
+          clipperNode = ctx.createWaveShaper(); clipperNode.curve = makeSoftClipCurve(0.6);
+          eqLowNode = ctx.createBiquadFilter(); eqLowNode.type = 'lowshelf'; eqLowNode.frequency.value = 180;
+          eqMidNode = ctx.createBiquadFilter(); eqMidNode.type = 'peaking'; eqMidNode.frequency.value = 1100; eqMidNode.Q.value = 1.0;
+          eqHighNode = ctx.createBiquadFilter(); eqHighNode.type = 'highshelf'; eqHighNode.frequency.value = 4800;
+          formantNode = ctx.createBiquadFilter(); formantNode.type = 'peaking'; formantNode.frequency.value = 650; formantNode.Q.value = 3.2;
+          compressorNode = ctx.createDynamicsCompressor(); compressorNode.threshold.value = -24; compressorNode.ratio.value = 6;
+          crusherNode = ctx.createWaveShaper(); crusherNode.curve = makeBitcrusherCurve(0);
+          reverbNode = ctx.createConvolver(); generateImpulse(2.6);
+          reverbWetNode = ctx.createGain(); reverbWetNode.gain.value = 0.2;
+          delayNode = ctx.createDelay(2.0); delayNode.delayTime.value = 0.32;
+          delayFeedbackNode = ctx.createGain(); delayFeedbackNode.gain.value = 0.45;
+          delayWetNode = ctx.createGain(); delayWetNode.gain.value = 0.15;
+          chorusDelayNode = ctx.createDelay(0.1); chorusDelayNode.delayTime.value = 0.022;
+          chorusGainNode = ctx.createGain(); chorusGainNode.gain.value = 0;
+          duckGainNode = ctx.createGain(); duckGainNode.gain.value = 1;
+          splitterNode = ctx.createChannelSplitter(2); mergerNode = ctx.createChannelMerger(2);
+          stereoGainL = ctx.createGain(); stereoGainR = ctx.createGain();
+          analyserNode = ctx.createAnalyser(); analyserNode.fftSize = 128; analyserNode.smoothingTimeConstant = 0.82;
+          masterGainNode = ctx.createGain(); masterGainNode.gain.value = 0.85;
 
-          eqLowNode = ctx.createBiquadFilter();
-          eqLowNode.type = 'lowshelf';
-          eqLowNode.frequency.value = 180;
+          boostNode.connect(clipperNode); clipperNode.connect(crusherNode); crusherNode.connect(eqLowNode);
+          eqLowNode.connect(eqMidNode); eqMidNode.connect(eqHighNode); eqHighNode.connect(formantNode);
+          formantNode.connect(compressorNode); compressorNode.connect(duckGainNode);
 
-          eqMidNode = ctx.createBiquadFilter();
-          eqMidNode.type = 'peaking';
-          eqMidNode.frequency.value = 1100;
-          eqMidNode.Q.value = 1.0;
+          duckGainNode.connect(splitterNode); splitterNode.connect(stereoGainL, 0); splitterNode.connect(stereoGainR, 1);
+          stereoGainL.connect(mergerNode, 0, 0); stereoGainR.connect(mergerNode, 0, 1); mergerNode.connect(analyserNode);
 
-          eqHighNode = ctx.createBiquadFilter();
-          eqHighNode.type = 'highshelf';
-          eqHighNode.frequency.value = 4800;
+          duckGainNode.connect(reverbNode); reverbNode.connect(reverbWetNode); reverbWetNode.connect(analyserNode);
+          duckGainNode.connect(delayNode); delayNode.connect(delayFeedbackNode); delayFeedbackNode.connect(delayNode); delayNode.connect(delayWetNode); delayWetNode.connect(analyserNode);
+          duckGainNode.connect(chorusDelayNode); chorusDelayNode.connect(chorusGainNode); chorusGainNode.connect(analyserNode);
 
-          formantNode = ctx.createBiquadFilter();
-          formantNode.type = 'peaking';
-          formantNode.frequency.value = 650;
-          formantNode.Q.value = 3.2;
-
-          compressorNode = ctx.createDynamicsCompressor();
-          compressorNode.threshold.value = -24;
-          compressorNode.ratio.value = 6;
-
-          crusherNode = ctx.createWaveShaper();
-          crusherNode.curve = makeBitcrusherCurve(0);
-
-          reverbNode = ctx.createConvolver();
-          generateImpulse(2.6);
-          reverbWetNode = ctx.createGain();
-          reverbWetNode.gain.value = 0.2;
-
-          delayNode = ctx.createDelay(2.0);
-          delayNode.delayTime.value = 0.32;
-          delayFeedbackNode = ctx.createGain();
-          delayFeedbackNode.gain.value = 0.45;
-          delayWetNode = ctx.createGain();
-          delayWetNode.gain.value = 0.15;
-
-          splitterNode = ctx.createChannelSplitter(2);
-          mergerNode = ctx.createChannelMerger(2);
-          stereoGainL = ctx.createGain();
-          stereoGainR = ctx.createGain();
-
-          analyserNode = ctx.createAnalyser();
-          analyserNode.fftSize = 256;
-
-          masterGainNode = ctx.createGain();
-          masterGainNode.gain.value = 0.85;
-
-          boostNode.connect(clipperNode);
-          clipperNode.connect(crusherNode);
-          crusherNode.connect(eqLowNode);
-          eqLowNode.connect(eqMidNode);
-          eqMidNode.connect(eqHighNode);
-          eqHighNode.connect(formantNode);
-          formantNode.connect(compressorNode);
-
-          compressorNode.connect(splitterNode);
-          splitterNode.connect(stereoGainL, 0);
-          splitterNode.connect(stereoGainR, 1);
-          stereoGainL.connect(mergerNode, 0, 0);
-          stereoGainR.connect(mergerNode, 0, 1);
-          mergerNode.connect(analyserNode);
-
-          compressorNode.connect(reverbNode);
-          reverbNode.connect(reverbWetNode);
-          reverbWetNode.connect(analyserNode);
-
-          compressorNode.connect(delayNode);
-          delayNode.connect(delayFeedbackNode);
-          delayFeedbackNode.connect(delayNode);
-          delayNode.connect(delayWetNode);
-          delayWetNode.connect(analyserNode);
-
-          analyserNode.connect(masterGainNode);
-          masterGainNode.connect(ctx.destination);
+          analyserNode.connect(masterGainNode); masterGainNode.connect(ctx.destination);
         }
-
         if (!audioGraphConnected) {
-          try {
-            mediaSourceNode = ctx.createMediaElementSource(mediaEl);
-            mediaSourceNode.connect(boostNode);
-            audioGraphConnected = true;
-          } catch {}
+          try { mediaSourceNode = ctx.createMediaElementSource(mediaEl); mediaSourceNode.connect(boostNode); audioGraphConnected = true; } catch {}
         }
-
         syncAllParams();
       }
 
       function syncLiveMicParams() {
-        const vol = parseFloat($('liveVolSlider').value);
-        const echo = parseFloat($('liveEchoSlider').value);
-        const huge = parseFloat($('liveHugeSlider').value);
-        const pitch = parseFloat($('livePitchSlider').value);
-
+        const vol = parseFloat($('liveVolSlider').value), echo = parseFloat($('liveEchoSlider').value), huge = parseFloat($('liveHugeSlider').value), pitch = parseFloat($('livePitchSlider').value);
         $('liveVolVal').textContent = `${Math.round(vol * 100)}%`;
         $('liveEchoVal').textContent = `${Math.round(echo * 100)}%`;
         $('liveHugeVal').textContent = `${Math.round(huge * 100)}%`;
         $('livePitchVal').textContent = `${pitch > 0 ? '+' : ''}${Math.round(pitch)}%`;
-
         if (!ctx || !micGainNode) return;
         const now = ctx.currentTime;
-        micGainNode.gain.setTargetAtTime(vol * huge, now, 0.03);
-        micLowNode.gain.setTargetAtTime((huge - 1) * 8, now, 0.04);
-        micFormantNode.frequency.setTargetAtTime(Math.max(220, 950 + pitch * 11), now, 0.04);
-        micHighNode.gain.setTargetAtTime(pitch * 0.14, now, 0.04);
-        micWetNode.gain.setTargetAtTime(echo, now, 0.04);
-        micFeedbackNode.gain.setTargetAtTime(Math.min(0.75, echo * 0.65), now, 0.04);
+        micGainNode.gain.setTargetAtTime(vol * huge, now, 0.02);
+        micLowNode.gain.setTargetAtTime((huge - 1) * 8, now, 0.03);
+        micFormantNode.frequency.setTargetAtTime(Math.max(220, 950 + pitch * 11), now, 0.03);
+        micHighNode.gain.setTargetAtTime(pitch * 0.14, now, 0.03);
+        micWetNode.gain.setTargetAtTime(echo, now, 0.03);
+        micFeedbackNode.gain.setTargetAtTime(Math.min(0.75, echo * 0.65), now, 0.03);
       }
 
       function syncAllParams() {
-        const boost = parseFloat($('boostSlider').value);
-        const reverb = parseFloat($('reverbSlider').value);
-        const decay = parseFloat($('reverbDecaySlider').value);
-        const pitch = parseFloat($('pitchSlider').value);
-        const formant = parseFloat($('formantSlider').value);
-        const low = parseFloat($('eqLow').value);
-        const mid = parseFloat($('eqMid').value);
-        const high = parseFloat($('eqHigh').value);
-        const master = parseFloat($('masterVol').value);
-        const stereo = parseFloat($('stereoSlider').value);
-        const crush = parseFloat($('crushSlider').value);
-        const comp = parseFloat($('compSlider').value);
-
-        const decayPct = Math.round(((decay - 0.6) / (5.5 - 0.6)) * 100);
-        const formantPct = Math.round((formant / 14) * 100);
-
-        $('reverbSlider2').value = reverb;
-        $('reverbDecaySlider2').value = decay;
+        const boost = parseFloat($('boostSlider').value), reverb = parseFloat($('reverbSlider').value), decay = parseFloat($('reverbDecaySlider').value);
+        const pitch = parseFloat($('pitchSlider').value), formant = parseFloat($('formantSlider').value), low = parseFloat($('eqLow').value);
+        const mid = parseFloat($('eqMid').value), high = parseFloat($('eqHigh').value), master = parseFloat($('masterVol').value);
+        const stereo = parseFloat($('stereoSlider').value), crush = parseFloat($('crushSlider').value), comp = parseFloat($('compSlider').value);
+        const duck = parseFloat($('duckSlider').value), chorus = parseFloat($('chorusSlider').value);
 
         $('boostVal').textContent = `${boost.toFixed(1)}x`;
         $('reverbVal').textContent = `${Math.round(reverb * 100)}%`;
-        $('reverbVal2').textContent = `${Math.round(reverb * 100)}%`;
-        $('reverbDecayVal').textContent = `${decayPct}%`;
-        $('reverbDecayVal2').textContent = `${decayPct}%`;
+        $('reverbDecayVal').textContent = `${Math.round(((decay - 0.6) / 4.9) * 100)}%`;
         $('pitchVal').textContent = `${pitch.toFixed(2)}x`;
-        $('formantVal').textContent = `${formantPct}%`;
+        $('formantVal').textContent = `${Math.round((formant / 14) * 100)}%`;
         $('eqLowVal').textContent = `${low > 0 ? '+' : ''}${low}dB`;
         $('eqMidVal').textContent = `${mid > 0 ? '+' : ''}${mid}dB`;
         $('eqHighVal').textContent = `${high > 0 ? '+' : ''}${high}dB`;
@@ -1141,433 +733,158 @@
         $('stereoVal').textContent = `${Math.round(stereo * 100)}%`;
         $('crushVal').textContent = `${Math.round(crush * 100)}%`;
         $('compVal').textContent = `${comp}dB`;
-
+        $('duckVal').textContent = `${Math.round(duck * 100)}%`;
+        $('chorusVal').textContent = `${Math.round(chorus * 100)}%`;
         mediaEl.playbackRate = pitch;
 
         if (!ctx) return;
         const now = ctx.currentTime;
-        boostNode.gain.setTargetAtTime(boost, now, 0.02);
+        boostNode.gain.setTargetAtTime(boost, now, 0.015);
         clipperNode.curve = softClip ? makeSoftClipCurve(0.65) : makeHardClipCurve(0.28);
         crusherNode.curve = makeBitcrusherCurve(crush);
-        eqLowNode.gain.setTargetAtTime(low, now, 0.03);
-        eqMidNode.gain.setTargetAtTime(mid, now, 0.03);
-        eqHighNode.gain.setTargetAtTime(high, now, 0.03);
-        formantNode.gain.setTargetAtTime(formant, now, 0.03);
-        compressorNode.threshold.setTargetAtTime(comp, now, 0.04);
-        reverbWetNode.gain.setTargetAtTime(reverb, now, 0.04);
-        masterGainNode.gain.setTargetAtTime(master, now, 0.02);
-
+        eqLowNode.gain.setTargetAtTime(low, now, 0.02); eqMidNode.gain.setTargetAtTime(mid, now, 0.02); eqHighNode.gain.setTargetAtTime(high, now, 0.02);
+        formantNode.gain.setTargetAtTime(formant, now, 0.02); compressorNode.threshold.setTargetAtTime(comp, now, 0.02);
+        reverbWetNode.gain.setTargetAtTime(reverb, now, 0.02); masterGainNode.gain.setTargetAtTime(master, now, 0.015);
+        chorusGainNode.gain.setTargetAtTime(chorus * 0.65, now, 0.02);
+        const targetDuck = isLiveMicActive ? (1 - duck * 0.78) : 1;
+        duckGainNode.gain.setTargetAtTime(targetDuck, now, 0.03);
         const widthBoost = 0.6 + stereo * 0.8;
-        stereoGainL.gain.setTargetAtTime(widthBoost, now, 0.03);
-        stereoGainR.gain.setTargetAtTime(widthBoost, now, 0.03);
+        stereoGainL.gain.setTargetAtTime(widthBoost, now, 0.02); stereoGainR.gain.setTargetAtTime(widthBoost, now, 0.02);
       }
 
-      [
-        'boostSlider', 'reverbSlider', 'reverbDecaySlider', 'pitchSlider', 'formantSlider',
-        'eqLow', 'eqMid', 'eqHigh', 'masterVol', 'stereoSlider', 'crushSlider', 'compSlider'
-      ].forEach((id) => {
-        $(id).addEventListener('input', syncAllParams);
-      });
+      ['boostSlider','reverbSlider','reverbDecaySlider','pitchSlider','formantSlider','eqLow','eqMid','eqHigh','masterVol','stereoSlider','crushSlider','compSlider','duckSlider','chorusSlider'].forEach(id => $(id).addEventListener('input', syncAllParams));
+      $('reverbDecaySlider').addEventListener('change', (e) => generateImpulse(parseFloat(e.target.value)));
+      ['liveVolSlider','liveEchoSlider','liveHugeSlider','livePitchSlider'].forEach(id => $(id).addEventListener('input', syncLiveMicParams));
 
-      $('reverbSlider2').addEventListener('input', (e) => {
-        $('reverbSlider').value = e.target.value;
-        syncAllParams();
-      });
-
-      $('reverbDecaySlider2').addEventListener('input', (e) => {
-        $('reverbDecaySlider').value = e.target.value;
-        syncAllParams();
-      });
-
-      $('reverbDecaySlider2').addEventListener('change', (e) => {
-        generateImpulse(parseFloat(e.target.value));
-      });
-
-      ['liveVolSlider', 'liveEchoSlider', 'liveHugeSlider', 'livePitchSlider'].forEach((id) => {
-        $(id).addEventListener('input', syncLiveMicParams);
-      });
-
-      $('reverbDecaySlider').addEventListener('change', (e) => {
-        generateImpulse(parseFloat(e.target.value));
-      });
-
-      $('clipModeBtn').addEventListener('click', () => {
-        softClip = !softClip;
-        $('clipModeBtn').textContent = softClip ? 'Soft Clip' : 'Hard Clip';
-        syncAllParams();
-        showToast(softClip ? 'تم تفعيل القص الناعم (Soft Clip)' : 'تم تفعيل القص الحاد (Hard Clip)');
-      });
+      $('clipModeBtn').addEventListener('click', () => { softClip = !softClip; $('clipModeBtn').textContent = softClip ? 'Soft Clip' : 'Hard Clip'; syncAllParams(); });
 
       async function toggleLiveMic() {
         initAudioGraph();
         if (ctx.state === 'suspended') await ctx.resume();
-
         if (isLiveMicActive) {
-          if (micStream) {
-            micStream.getTracks().forEach((t) => t.stop());
-            micStream = null;
-          }
-          if (micSourceNode) {
-            micSourceNode.disconnect();
-            micSourceNode = null;
-          }
-          isLiveMicActive = false;
-          $('liveMicLabel').textContent = 'مايك مباشر';
-          $('modeVoicePanel').classList.add('hidden');
-          showToast('تم إيقاف المايك المباشر');
-          return;
+          if (micStream) micStream.getTracks().forEach(t => t.stop());
+          if (micSourceNode) micSourceNode.disconnect();
+          micStream = micSourceNode = null; isLiveMicActive = false;
+          $('liveMicLabel').textContent = 'مايك مباشر'; $('modeVoicePanel').classList.add('hidden'); syncAllParams(); return;
         }
-
         try {
-          micStream = await navigator.mediaDevices.getUserMedia({
-            audio: {
-              echoCancellation: false,
-              noiseSuppression: false,
-              autoGainControl: false
-            }
-          });
-
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
           micSourceNode = ctx.createMediaStreamSource(micStream);
-          micGainNode = ctx.createGain();
-          micLowNode = ctx.createBiquadFilter();
-          micLowNode.type = 'lowshelf';
-          micLowNode.frequency.value = 210;
-
-          micFormantNode = ctx.createBiquadFilter();
-          micFormantNode.type = 'peaking';
-          micFormantNode.frequency.value = 950;
-          micFormantNode.Q.value = 2.8;
-
-          micHighNode = ctx.createBiquadFilter();
-          micHighNode.type = 'highshelf';
-          micHighNode.frequency.value = 3400;
-
-          micDelayNode = ctx.createDelay(1.0);
-          micDelayNode.delayTime.value = 0.24;
-          micFeedbackNode = ctx.createGain();
-          micFeedbackNode.gain.value = 0.28;
-          micWetNode = ctx.createGain();
-          micWetNode.gain.value = 0.35;
-
-          micSourceNode.connect(micGainNode);
-          micGainNode.connect(micLowNode);
-          micLowNode.connect(micFormantNode);
-          micFormantNode.connect(micHighNode);
-          micHighNode.connect(analyserNode);
-
-          micHighNode.connect(micDelayNode);
-          micDelayNode.connect(micFeedbackNode);
-          micFeedbackNode.connect(micDelayNode);
-          micDelayNode.connect(micWetNode);
-          micWetNode.connect(analyserNode);
-
-          isLiveMicActive = true;
-          $('liveMicLabel').textContent = 'إيقاف المايك';
-          $('modeVoicePanel').classList.remove('hidden');
-          syncLiveMicParams();
-          showToast('تم تشغيل المايك المباشر وفتح MODE VOICE');
-        } catch {
-          showToast('تعذر الوصول إلى المايكروفون.', true);
-        }
+          micGainNode = ctx.createGain(); micLowNode = ctx.createBiquadFilter(); micLowNode.type = 'lowshelf'; micLowNode.frequency.value = 210;
+          micFormantNode = ctx.createBiquadFilter(); micFormantNode.type = 'peaking'; micFormantNode.frequency.value = 950; micFormantNode.Q.value = 2.8;
+          micHighNode = ctx.createBiquadFilter(); micHighNode.type = 'highshelf'; micHighNode.frequency.value = 3400;
+          micDelayNode = ctx.createDelay(1.0); micDelayNode.delayTime.value = 0.24;
+          micFeedbackNode = ctx.createGain(); micFeedbackNode.gain.value = 0.28; micWetNode = ctx.createGain(); micWetNode.gain.value = 0.35;
+          micSourceNode.connect(micGainNode); micGainNode.connect(micLowNode); micLowNode.connect(micFormantNode); micFormantNode.connect(micHighNode); micHighNode.connect(analyserNode);
+          micHighNode.connect(micDelayNode); micDelayNode.connect(micFeedbackNode); micFeedbackNode.connect(micDelayNode); micDelayNode.connect(micWetNode); micWetNode.connect(analyserNode);
+          isLiveMicActive = true; $('liveMicLabel').textContent = 'إيقاف المايك'; $('modeVoicePanel').classList.remove('hidden');
+          syncLiveMicParams(); syncAllParams();
+        } catch { showToast('تعذر الوصول إلى المايكروفون', true); }
       }
-
       $('liveMicBtn').addEventListener('click', toggleLiveMic);
 
-      document.querySelectorAll('.voice-preset-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const mode = btn.dataset.voice;
-          if (mode === 'elder') {
-            $('livePitchSlider').value = -42;
-            $('liveHugeSlider').value = 1.65;
-            $('liveEchoSlider').value = 0.32;
-            $('liveVolSlider').value = 1.25;
-            showToast('MODE VOICE: شايب');
-          } else if (mode === 'kid') {
-            $('livePitchSlider').value = 55;
-            $('liveHugeSlider').value = 1.1;
-            $('liveEchoSlider').value = 0.2;
-            $('liveVolSlider').value = 1.15;
-            showToast('MODE VOICE: صغير');
-          } else if (mode === 'girl') {
-            $('livePitchSlider').value = 78;
-            $('liveHugeSlider').value = 0.95;
-            $('liveEchoSlider').value = 0.28;
-            $('liveVolSlider').value = 1.1;
-            showToast('MODE VOICE: بنت');
-          } else if (mode === 'hacker') {
-            $('livePitchSlider').value = -82;
-            $('liveHugeSlider').value = 2.6;
-            $('liveEchoSlider').value = 0.55;
-            $('liveVolSlider').value = 1.5;
-            showToast('MODE VOICE: رجل كبير / هكر');
-          }
-          syncLiveMicParams();
-        });
-      });
-
       function unlockMixer(label, isVideo = false) {
-        isUnlocked = true;
-        hideReplayToast();
-        $('gateOverlay').classList.add('hidden');
-        $('mixerDeck').classList.remove('locked-blur');
-        $('statusDot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-        $('statusText').textContent = 'مفتوح — المكسر جاهز';
-        $('sourceTitle').textContent = label;
-        $('videoContainer').classList.toggle('hidden', !isVideo);
+        isUnlocked = true; hideReplayToast();
+        $('gateOverlay').classList.add('hidden'); $('mixerDeck').classList.remove('locked-blur');
+        $('statusDot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400'; $('statusText').textContent = 'مفتوح';
+        $('sourceTitle').textContent = label; $('videoContainer').classList.toggle('hidden', !isVideo);
         initAudioGraph();
-        showToast(`تم فتح المكسر بنجاح: ${label}`);
       }
 
-      $('changeSourceBtn').addEventListener('click', () => {
-        hideReplayToast();
-        mediaEl.pause();
-        isPlaying = false;
-        updatePlayUI();
-        $('gateOverlay').classList.remove('hidden');
-        $('mixerDeck').classList.add('locked-blur');
+      $('pasteUrlBtn').addEventListener('click', async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) { $('mediaUrlInput').value = text.trim(); showToast('تم اللصق'); }
+        } catch { $('mediaUrlInput').focus(); showToast('الصق يدوياً Ctrl+V / Cmd+V', true); }
       });
 
-      $('mediaFileInput').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
+      $('changeSourceBtn').addEventListener('click', () => { hideReplayToast(); mediaEl.pause(); isPlaying = false; $('playBtnLabel').textContent = 'تشغيل'; $('gateOverlay').classList.remove('hidden'); $('mixerDeck').classList.add('locked-blur'); });
+
+      const loadFileInstant = (file) => {
         if (!file) return;
-        mediaEl.removeAttribute('crossorigin');
-        const url = URL.createObjectURL(file);
-        mediaEl.src = url;
-        mediaEl.load();
+        mediaEl.removeAttribute('crossorigin'); mediaEl.preload = 'auto'; mediaEl.src = URL.createObjectURL(file); mediaEl.load();
         unlockMixer(file.name, file.type.startsWith('video/'));
-      });
+        mediaEl.play().catch(() => {});
+      };
 
+      $('mediaFileInput').addEventListener('change', (e) => loadFileInstant(e.target.files && e.target.files[0]));
       const dropZone = $('dropZone');
-      ['dragenter', 'dragover'].forEach((evt) => {
-        dropZone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          dropZone.classList.add('border-[var(--accent)]');
-        });
-      });
-      ['dragleave', 'drop'].forEach((evt) => {
-        dropZone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          dropZone.classList.remove('border-[var(--accent)]');
-        });
-      });
-      dropZone.addEventListener('drop', (e) => {
-        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        if (!file) return;
-        mediaEl.removeAttribute('crossorigin');
-        mediaEl.src = URL.createObjectURL(file);
-        mediaEl.load();
-        unlockMixer(file.name, file.type.startsWith('video/'));
-      });
+      ['dragenter','dragover'].forEach(evt => dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.add('border-[var(--accent)]'); }));
+      ['dragleave','drop'].forEach(evt => dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.remove('border-[var(--accent)]'); }));
+      dropZone.addEventListener('drop', (e) => loadFileInstant(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]));
 
-      $('loadUrlBtn').addEventListener('click', () => {
+      const loadUrlInstant = () => {
         const raw = $('mediaUrlInput').value.trim();
-        if (!raw) {
-          showToast('الرجاء إدخال رابط صوت أو فيديو صحيح أولاً.', true);
-          return;
-        }
+        if (!raw) return;
         try {
           const parsed = new URL(raw);
-          mediaEl.crossOrigin = 'anonymous';
-          mediaEl.src = parsed.href;
-          mediaEl.load();
-          const isVid = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(parsed.pathname);
-          unlockMixer(parsed.hostname + parsed.pathname, isVid);
-        } catch {
-          showToast('صيغة الرابط غير صالحة.', true);
-        }
-      });
+          mediaEl.crossOrigin = 'anonymous'; mediaEl.preload = 'auto'; mediaEl.src = parsed.href; mediaEl.load();
+          unlockMixer(parsed.hostname + parsed.pathname, /\.(mp4|webm|mov|m4v)(\?|$)/i.test(parsed.pathname));
+          mediaEl.play().catch(() => {});
+        } catch { showToast('رابط غير صالح', true); }
+      };
+      $('loadUrlBtn').addEventListener('click', loadUrlInstant);
+      $('mediaUrlInput').addEventListener('paste', () => setTimeout(loadUrlInstant, 20));
 
       function createDemoWavBlob() {
-        const sampleRate = 22050;
-        const duration = 4.0;
-        const numSamples = Math.floor(sampleRate * duration);
-        const buffer = new ArrayBuffer(44 + numSamples * 2);
-        const view = new DataView(buffer);
-
-        const writeStr = (off, str) => {
-          for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
-        };
-        writeStr(0, 'RIFF');
-        view.setUint32(4, 36 + numSamples * 2, true);
-        writeStr(8, 'WAVE');
-        writeStr(12, 'fmt ');
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true);
-        view.setUint16(22, 1, true);
-        view.setUint32(24, sampleRate, true);
-        view.setUint32(28, sampleRate * 2, true);
-        view.setUint16(32, 2, true);
-        view.setUint16(34, 16, true);
-        writeStr(36, 'data');
-        view.setUint32(40, numSamples * 2, true);
-
+        const sampleRate = 22050, duration = 4.0, numSamples = Math.floor(sampleRate * duration);
+        const buffer = new ArrayBuffer(44 + numSamples * 2), view = new DataView(buffer);
+        const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+        writeStr(0, 'RIFF'); view.setUint32(4, 36 + numSamples * 2, true); writeStr(8, 'WAVE'); writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true); view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true); writeStr(36, 'data'); view.setUint32(40, numSamples * 2, true);
         const notes = [110, 146.83, 164.81, 220];
         for (let i = 0; i < numSamples; i++) {
-          const t = i / sampleRate;
-          const step = Math.floor(t * 4) % notes.length;
-          const freq = notes[step];
-          const env = Math.exp(-((t * 4) % 1) * 4.5);
-          const sample = (Math.sin(2 * Math.PI * freq * t) * 0.6 + Math.sin(2 * Math.PI * freq * 2 * t) * 0.25) * env;
-          const pcm = Math.max(-1, Math.min(1, sample)) * 0x7fff;
-          view.setInt16(44 + i * 2, pcm, true);
+          const t = i / sampleRate, freq = notes[Math.floor(t * 4) % notes.length], env = Math.exp(-((t * 4) % 1) * 4.5);
+          view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, (Math.sin(2 * Math.PI * freq * t) * 0.6 + Math.sin(2 * Math.PI * freq * 2 * t) * 0.25) * env)) * 0x7fff, true);
         }
         return new Blob([buffer], { type: 'audio/wav' });
       }
-
-      $('loadDemoBtn').addEventListener('click', () => {
-        mediaEl.removeAttribute('crossorigin');
-        const blob = createDemoWavBlob();
-        mediaEl.loop = false;
-        mediaEl.src = URL.createObjectURL(blob);
-        mediaEl.load();
-        unlockMixer('D7_Cyber_Demo_Loop.wav', false);
-      });
-
-      function updatePlayUI() {
-        $('playIcon').classList.toggle('hidden', isPlaying);
-        $('pauseIcon').classList.toggle('hidden', !isPlaying);
-        $('playBtnLabel').textContent = isPlaying ? 'إيقاف مؤقت' : 'تشغيل';
-      }
+      $('loadDemoBtn').addEventListener('click', () => { mediaEl.removeAttribute('crossorigin'); mediaEl.loop = false; mediaEl.src = URL.createObjectURL(createDemoWavBlob()); mediaEl.load(); unlockMixer('D7_Cyber_Demo_Loop.wav', false); });
 
       $('playPauseBtn').addEventListener('click', async () => {
-        if (!isUnlocked) return;
-        initAudioGraph();
-        if (ctx.state === 'suspended') await ctx.resume();
-        if (isPlaying) {
-          mediaEl.pause();
-          isPlaying = false;
-        } else {
-          try {
-            hideReplayToast();
-            await mediaEl.play();
-            isPlaying = true;
-          } catch {
-            showToast('تعذر تشغيل المصدر. تأكد من دعم الرابط أو الملف.', true);
-            isPlaying = false;
-          }
-        }
-        updatePlayUI();
+        if (!isUnlocked) return; initAudioGraph(); if (ctx.state === 'suspended') await ctx.resume();
+        if (isPlaying) { mediaEl.pause(); isPlaying = false; } else { hideReplayToast(); try { await mediaEl.play(); isPlaying = true; } catch {} }
+        $('playBtnLabel').textContent = isPlaying ? 'إيقاف مؤقت' : 'تشغيل';
       });
+      $('stopBtn').addEventListener('click', () => { mediaEl.pause(); mediaEl.currentTime = 0; isPlaying = false; $('playBtnLabel').textContent = 'تشغيل'; });
+      mediaEl.addEventListener('play', () => { isPlaying = true; $('playBtnLabel').textContent = 'إيقاف مؤقت'; if (ctx && ctx.state === 'suspended') ctx.resume(); });
+      mediaEl.addEventListener('pause', () => { isPlaying = false; $('playBtnLabel').textContent = 'تشغيل'; });
+      mediaEl.addEventListener('ended', () => { if (!mediaEl.loop) { isPlaying = false; $('playBtnLabel').textContent = 'تشغيل'; showReplayToast(); } });
+      $('replayYesBtn').addEventListener('click', async () => { hideReplayToast(); mediaEl.currentTime = 0; if (ctx && ctx.state === 'suspended') await ctx.resume(); mediaEl.play().catch(() => {}); });
+      $('replayNoBtn').addEventListener('click', hideReplayToast);
 
-      $('stopBtn').addEventListener('click', () => {
-        mediaEl.pause();
-        mediaEl.currentTime = 0;
-        isPlaying = false;
-        updatePlayUI();
-      });
+      document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
+        ['boostSlider','pitchSlider','masterVol'].forEach(id => $(id).value = id === 'masterVol' ? 0.85 : 1);
+        ['reverbSlider','crushSlider','duckSlider','chorusSlider'].forEach(id => $(id).value = 0);
+        $('reverbDecaySlider').value = 2.6; $('formantSlider').value = 0; $('eqLow').value = 0; $('eqMid').value = 0; $('eqHigh').value = 0; $('stereoSlider').value = 0.5; $('compSlider').value = -24;
+        generateImpulse(2.6); syncAllParams();
+      }));
 
-      mediaEl.addEventListener('play', () => {
-        isPlaying = true;
-        updatePlayUI();
-        if (ctx && ctx.state === 'suspended') ctx.resume();
-      });
+      const canvas = $('spectrumCanvas'), cctx = canvas.getContext('2d');
+      function resizeCanvas() { const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.max(1, Math.floor(r.width * dpr)); canvas.height = Math.max(1, Math.floor(r.height * dpr)); }
+      window.addEventListener('resize', resizeCanvas); resizeCanvas();
+      $('spectrumToggleBtn').addEventListener('click', () => { spectrumEnabled = !spectrumEnabled; $('spectrumToggleBtn').textContent = spectrumEnabled ? 'نشط' : 'متوقف'; });
 
-      mediaEl.addEventListener('pause', () => {
-        isPlaying = false;
-        updatePlayUI();
-      });
-
-      mediaEl.addEventListener('ended', () => {
-        if (!mediaEl.loop) {
-          isPlaying = false;
-          updatePlayUI();
-          showReplayToast();
-        }
-      });
-
-      $('replayYesBtn').addEventListener('click', async () => {
-        hideReplayToast();
-        mediaEl.currentTime = 0;
-        if (ctx && ctx.state === 'suspended') await ctx.resume();
-        try {
-          await mediaEl.play();
-          isPlaying = true;
-          updatePlayUI();
-        } catch {
-          showToast('تعذر إعادة التشغيل.', true);
-        }
-      });
-
-      $('replayNoBtn').addEventListener('click', () => {
-        hideReplayToast();
-      });
-
-      document.querySelectorAll('.preset-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          $('boostSlider').value = 1;
-          $('reverbSlider').value = 0.2;
-          $('reverbDecaySlider').value = 2.6;
-          $('pitchSlider').value = 1;
-          $('formantSlider').value = 0;
-          $('eqLow').value = 0;
-          $('eqMid').value = 0;
-          $('eqHigh').value = 0;
-          $('masterVol').value = 0.85;
-          $('stereoSlider').value = 0.5;
-          $('crushSlider').value = 0;
-          $('compSlider').value = -24;
-          generateImpulse(2.6);
-          syncAllParams();
-          showToast('تمت إعادة ضبط المكسر');
-        });
-      });
-
-      const canvas = $('spectrumCanvas');
-      const cctx = canvas.getContext('2d');
-
-      function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-
-      $('spectrumToggleBtn').addEventListener('click', () => {
-        spectrumEnabled = !spectrumEnabled;
-        $('spectrumToggleBtn').textContent = spectrumEnabled ? 'نشط' : 'متوقف';
-      });
-
-      function drawSpectrum() {
+      let lastFrame = 0;
+      function drawSpectrum(now) {
         requestAnimationFrame(drawSpectrum);
-        const w = canvas.width;
-        const h = canvas.height;
+        if (now - lastFrame < 33) return;
+        lastFrame = now;
+        const w = canvas.width, h = canvas.height;
         cctx.clearRect(0, 0, w, h);
-
-        if (!spectrumEnabled || !analyserNode) {
-          cctx.strokeStyle = 'rgba(255,255,255,0.12)';
-          cctx.beginPath();
-          cctx.moveTo(0, h / 2);
-          cctx.lineTo(w, h / 2);
-          cctx.stroke();
-          return;
-        }
-
-        const bins = analyserNode.frequencyBinCount;
-        const data = new Uint8Array(bins);
+        if (!spectrumEnabled || !analyserNode) return;
+        const bins = analyserNode.frequencyBinCount, data = new Uint8Array(bins);
         analyserNode.getByteFrequencyData(data);
-
-        const barCount = 56;
-        const gap = w / barCount;
+        const barCount = 48, gap = w / barCount;
         for (let i = 0; i < barCount; i++) {
-          const idx = Math.floor((i / barCount) * bins * 0.85);
-          const mag = data[idx] / 255;
+          const mag = data[Math.floor((i / barCount) * bins * 0.85)] / 255;
           const barH = Math.max(3, mag * (h - 10));
-          const x = i * gap + gap * 0.18;
-          const y = h - barH;
-
-          const grad = cctx.createLinearGradient(0, y, 0, h);
-          grad.addColorStop(0, `hsl(${currentHue}, 100%, 58%)`);
-          grad.addColorStop(1, `hsla(${currentHue + 40}, 100%, 45%, 0.25)`);
-
-          cctx.fillStyle = grad;
-          cctx.beginPath();
-          cctx.roundRect(x, y, Math.max(2, gap * 0.64), barH, 4);
-          cctx.fill();
+          cctx.fillStyle = `hsl(${currentHue}, 100%, 58%)`;
+          cctx.fillRect(i * gap + gap * 0.18, h - barH, Math.max(2, gap * 0.64), barH);
         }
       }
-      drawSpectrum();
+      requestAnimationFrame(drawSpectrum);
     })();
   </script>
 </body>
