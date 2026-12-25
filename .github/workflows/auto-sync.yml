@@ -1,0 +1,34 @@
+name: D7 Auto Sync Bot
+on:
+  push:
+    paths:
+      - 'keys.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync index.html from keys.json
+        run: |
+          node -e '
+          const fs = require("fs");
+          const data = JSON.parse(fs.readFileSync("keys.json", "utf8"));
+          let html = fs.readFileSync("index.html", "utf8");
+          const notice = (data.notice || "").replace(/</g, "&lt;");
+          html = html.replace(/(<p id="siteNoticeDisplay"[^>]*>)[\s\S]*?(<\/p>)/, `$1${notice}$2`);
+          const keysJson = JSON.stringify(Array.isArray(data.keys) ? data.keys : ["D7.111"]);
+          html = html.replace(/const DEFAULT_KEYS = \[[^\]]*\];/, `const DEFAULT_KEYS = ${keysJson};`);
+          fs.writeFileSync("index.html", html, "utf8");
+          '
+      - name: Commit and push updated index.html
+        run: |
+          git config user.name "D7-Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add index.html
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto sync index.html from keys.json"
+            git push
+          fi
