@@ -1,9 +1,15 @@
-name: D7 Auto Sync Bot
+name: Sync D7 Mixer
 on:
-  push:
-    paths:
-      - 'keys.json'
   workflow_dispatch:
+    inputs:
+      keys_json:
+        description: 'keys.json payload'
+        required: false
+        default: ''
+      notice:
+        description: 'notice text'
+        required: false
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -11,24 +17,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Sync index.html from keys.json
+      - name: Update keys.json and index.html
+        shell: bash
         run: |
-          node -e '
-          const fs = require("fs");
-          const data = JSON.parse(fs.readFileSync("keys.json", "utf8"));
-          let html = fs.readFileSync("index.html", "utf8");
-          const notice = (data.notice || "").replace(/</g, "&lt;");
-          html = html.replace(/(<p id="siteNoticeDisplay"[^>]*>)[\s\S]*?(<\/p>)/, `$1${notice}$2`);
-          const keysJson = JSON.stringify(Array.isArray(data.keys) ? data.keys : ["D7.111"]);
-          html = html.replace(/const DEFAULT_KEYS = \[[^\]]*\];/, `const DEFAULT_KEYS = ${keysJson};`);
-          fs.writeFileSync("index.html", html, "utf8");
-          '
-      - name: Commit and push updated index.html
+          python3 - <<'PY'
+          import json, os, time
+          raw = os.environ.get("KEYS_JSON", "").strip()
+          notice = os.environ.get("NOTICE", "").strip()
+          path = "keys.json"
+          if os.path.exists(path):
+              with open(path, "r", encoding="utf-8") as f:
+                  data = json.load(f)
+          else:
+              data = {"keys": ["D7.111"], "notice": ""}
+          if raw:
+              parsed = json.loads(raw)
+              if isinstance(parsed, dict):
+                  if "keys" in parsed and isinstance(parsed["keys"], list):
+                      data["keys"] = parsed["keys"]
+                  if "notice" in parsed and isinstance(parsed["notice"], str):
+                      data["notice"] = parsed["notice"]
+          if notice:
+              data["notice"] = notice
+          data["updatedAt"] = int(time.time() * 1000)
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+          PY
+        env:
+          KEYS_JSON: ${{ inputs.keys_json }}
+          NOTICE: ${{ inputs.notice }}
+      - name: Commit and push
         run: |
-          git config user.name "D7-Bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add index.html
-          if ! git diff --staged --quiet; then
-            git commit -m "Auto sync index.html from keys.json"
-            git push
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add keys.json index.html
+          git diff --cached --quiet || git commit -m "auto-sync keys.json and index.html"
+          git push
