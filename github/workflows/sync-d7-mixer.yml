@@ -1,0 +1,201 @@
+name: Sync D7 Mixer
+on:
+  workflow_dispatch:
+    inputs:
+      keys_json:
+        description: 'keys.json payload'
+        required: false
+        default: ''
+      notice:
+        description: 'notice text'
+        required: false
+        default: ''
+  schedule:
+    - cron: '0 */6 * * *'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Update keys.json and index.html
+        shell: bash
+        run: |
+          mkdir -p /tmp/sync_d7/src
+          cat <<'EOF' > /tmp/sync_d7/Cargo.toml
+          [package]
+          name = "sync_d7"
+          version = "0.1.0"
+          edition = "2021"
+          EOF
+          cat <<'EOF' > /tmp/sync_d7/src/main.rs
+          use std::env;
+          use std::fs;
+          use std::path::Path;
+          use std::time::{SystemTime, UNIX_EPOCH};
+
+          fn unescape_json(s: &str) -> String {
+              let mut out = String::with_capacity(s.len());
+              let mut chars = s.chars().peekable();
+              while let Some(c) = chars.next() {
+                  if c == '\\' {
+                      match chars.next() {
+                          Some('"') => out.push('"'),
+                          Some('\\') => out.push('\\'),
+                          Some('n') => out.push('\n'),
+                          Some('r') => out.push('\r'),
+                          Some('t') => out.push('\t'),
+                          Some(other) => {
+                              out.push('\\');
+                              out.push(other);
+                          }
+                          None => out.push('\\'),
+                      }
+                  } else {
+                      out.push(c);
+                  }
+              }
+              out
+          }
+
+          fn escape_json(s: &str) -> String {
+              let mut out = String::with_capacity(s.len());
+              for c in s.chars() {
+                  match c {
+                      '"' => out.push_str("\\\""),
+                      '\\' => out.push_str("\\\\"),
+                      '\n' => out.push_str("\\n"),
+                      '\r' => out.push_str("\\r"),
+                      '\t' => out.push_str("\\t"),
+                      _ => out.push(c),
+                  }
+              }
+              out
+          }
+
+          fn extract_keys(raw: &str) -> Vec<String> {
+              let mut keys = Vec::new();
+              if let Some(pos) = raw.find("\"keys\"") {
+                  if let Some(start) = raw[pos..].find('[') {
+                      let arr = &raw[pos + start + 1..];
+                      if let Some(end) = arr.find(']') {
+                          let slice = &arr[..end];
+                          let mut in_str = false;
+                          let mut esc = false;
+                          let mut cur = String::new();
+                          for c in slice.chars() {
+                              if esc {
+                                  cur.push('\\');
+                                  cur.push(c);
+                                  esc = false;
+                              } else if c == '\\' {
+                                  esc = true;
+                              } else if c == '"' {
+                                  if in_str {
+                                      keys.push(unescape_json(&cur));
+                                      cur.clear();
+                                      in_str = false;
+                                  } else {
+                                      in_str = true;
+                                  }
+                              } else if in_str {
+                                  cur.push(c);
+                              }
+                          }
+                      }
+                  }
+              }
+              keys
+          }
+
+          fn extract_notice(raw: &str) -> Option<String> {
+              let pos = raw.find("\"notice\"")?;
+              let after = &raw[pos + 8..];
+              let colon = after.find(':')?;
+              let rest = after[colon + 1..].trim_start();
+              if !rest.starts_with('"') {
+                  return None;
+              }
+              let mut out = String::new();
+              let mut esc = false;
+              for c in rest[1..].chars() {
+                  if esc {
+                      out.push('\\');
+                      out.push(c);
+                      esc = false;
+                  } else if c == '\\' {
+                      esc = true;
+                  } else if c == '"' {
+                      return Some(unescape_json(&out));
+                  } else {
+                      out.push(c);
+                  }
+              }
+              None
+          }
+
+          fn main() {
+              let raw = env::var("KEYS_JSON").unwrap_or_default().trim().to_string();
+              let notice_env = env::var("NOTICE").unwrap_or_default().trim().to_string();
+              let path = "keys.json";
+
+              let mut keys: Vec<String> = Vec::new();
+              let mut notice = String::new();
+
+              if Path::new(path).exists() {
+                  if let Ok(content) = fs::read_to_string(path) {
+                      keys = extract_keys(&content);
+                      notice = extract_notice(&content).unwrap_or_default();
+                  }
+              } else {
+                  keys.push("D7.111".to_string());
+              }
+
+              if !raw.is_empty() {
+                  for k in extract_keys(&raw) {
+                      if !keys.contains(&k) {
+                          keys.push(k);
+                      }
+                  }
+                  if let Some(n) = extract_notice(&raw) {
+                      notice = n;
+                  }
+              }
+
+              if !notice_env.is_empty() {
+                  notice = notice_env;
+              }
+
+              let updated_at = SystemTime::now()
+                  .duration_since(UNIX_EPOCH)
+                  .unwrap_or_default()
+                  .as_millis();
+
+              let keys_json: Vec<String> = keys
+                  .into_iter()
+                  .map(|k| format!("    \"{}\"", escape_json(&k)))
+                  .collect();
+
+              let output = format!(
+                  "{{\n  \"keys\": [\n{}\n  ],\n  \"notice\": \"{}\",\n  \"updatedAt\": {}\n}}",
+                  keys_json.join(",\n"),
+                  escape_json(&notice),
+                  updated_at
+              );
+
+              fs::write(path, output).expect("failed to write keys.json");
+          }
+          EOF
+          cargo run --manifest-path /tmp/sync_d7/Cargo.toml --release
+        env:
+          KEYS_JSON: ${{ inputs.keys_json }}
+          NOTICE: ${{ inputs.notice }}
+      - name: Commit and push
+        run: |
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add keys.json index.html
+          git diff --cached --quiet || git commit -m "Auto update keys 🤖 - $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git push
