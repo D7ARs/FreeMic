@@ -738,6 +738,7 @@
 
       const USER_KEY = 'D7.111';
       const OWNER_KEY = 'D7.11223344556677889900ms.sa@#&';
+      const LOCAL_STORAGE_KEYS_KEY = 'd7_remote_config_v1';
 
       async function sha256Hex(str) {
         const buf = new TextEncoder().encode(str);
@@ -748,13 +749,38 @@
       let remoteConfig = { keys: [USER_KEY], notice: '' };
       let isOwnerAuth = false;
 
+      function loadLocalConfig() {
+        try {
+          const raw = localStorage.getItem(LOCAL_STORAGE_KEYS_KEY);
+          if (raw) {
+            const j = JSON.parse(raw);
+            if (Array.isArray(j.keys)) remoteConfig.keys = j.keys;
+            if (typeof j.notice === 'string') remoteConfig.notice = j.notice;
+          }
+        } catch {}
+      }
+
+      function saveLocalConfig() {
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEYS_KEY, JSON.stringify({
+            keys: remoteConfig.keys,
+            notice: remoteConfig.notice,
+            updatedAt: Date.now()
+          }));
+        } catch {}
+      }
+
       async function loadRemoteConfig() {
+        loadLocalConfig();
         try {
           const r = await fetch('./keys.json?t=' + Date.now(), { cache: 'no-store' });
           if (r.ok) {
             const j = await r.json();
-            if (Array.isArray(j.keys)) remoteConfig.keys = j.keys;
-            if (typeof j.notice === 'string') remoteConfig.notice = j.notice;
+            const merged = new Set(remoteConfig.keys);
+            if (Array.isArray(j.keys)) j.keys.forEach((k) => merged.add(k));
+            remoteConfig.keys = Array.from(merged);
+            if (typeof j.notice === 'string' && j.notice) remoteConfig.notice = j.notice;
+            saveLocalConfig();
           }
         } catch {}
       }
@@ -773,6 +799,7 @@
           del.textContent = 'حذف';
           del.addEventListener('click', async () => {
             remoteConfig.keys = remoteConfig.keys.filter((x) => x !== k);
+            saveLocalConfig();
             renderKeysList();
             await syncAllToGithub();
           });
@@ -808,12 +835,13 @@
       }
 
       async function syncAllToGithub() {
+        remoteConfig.notice = $('remoteNoticeInput').value.trim();
+        saveLocalConfig();
         const owner = $('ghOwnerInput').value.trim();
         const repo = $('ghRepoInput').value.trim();
         const branch = $('ghBranchInput').value.trim() || 'main';
         const token = $('ghTokenInput').value.trim();
         if (!owner || !repo || !token) return;
-        remoteConfig.notice = $('remoteNoticeInput').value.trim();
         const payload = JSON.stringify({ keys: remoteConfig.keys, notice: remoteConfig.notice, updatedAt: Date.now() }, null, 2);
         await ghPutFile(owner, repo, branch, 'keys.json', payload, token, 'sync keys.json');
         await ghPutFile(owner, repo, branch, 'index.html', document.documentElement.outerHTML, token, 'sync index.html');
@@ -824,6 +852,8 @@
         const k = $('newKeyInput').value.trim();
         if (!k) return;
         if (!remoteConfig.keys.includes(k)) remoteConfig.keys.push(k);
+        remoteConfig.notice = $('remoteNoticeInput').value.trim();
+        saveLocalConfig();
         $('newKeyInput').value = '';
         renderKeysList();
         await syncAllToGithub();
@@ -835,7 +865,7 @@
         renderKeysList();
       });
 
-        async function unlockByKey() {
+      async function unlockByKey() {
         await loadRemoteConfig();
         const val = $('accessKeyInput').value.trim();
         if (val === OWNER_KEY) {
@@ -843,13 +873,14 @@
           $('keyAuthModal').classList.add('hidden');
           $('ownerPanelToggleBtn').classList.remove('hidden');
           $('ownerPanel').classList.remove('hidden');
+          $('remoteNoticeInput').value = remoteConfig.notice || '';
           renderKeysList();
           showToast('OWNER');
           return;
         }
         if (val === USER_KEY || remoteConfig.keys.includes(val)) {
           $('keyAuthModal').classList.add('hidden');
-          showToast('OK');
+          showToast(remoteConfig.notice ? remoteConfig.notice : 'OK');
           return;
         }
         showToast('ERR', true);
