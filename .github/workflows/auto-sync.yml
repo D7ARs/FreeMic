@@ -34,7 +34,9 @@ jobs:
               parsed = json.loads(raw)
               if isinstance(parsed, dict):
                   if "keys" in parsed and isinstance(parsed["keys"], list):
-                      data["keys"] = parsed["keys"]
+                      for k in parsed["keys"]:
+                          if k not in data["keys"]:
+                              data["keys"].append(k)
                   if "notice" in parsed and isinstance(parsed["notice"], str):
                       data["notice"] = parsed["notice"]
           if notice:
