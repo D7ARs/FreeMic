@@ -835,11 +835,10 @@
         renderKeysList();
       });
 
-      async function unlockByKey() {
+        async function unlockByKey() {
         await loadRemoteConfig();
         const val = $('accessKeyInput').value.trim();
-        const hash = await sha256Hex(val);
-        if (hash === OWNER_KEY_HASH) {
+        if (val === OWNER_KEY) {
           isOwnerAuth = true;
           $('keyAuthModal').classList.add('hidden');
           $('ownerPanelToggleBtn').classList.remove('hidden');
