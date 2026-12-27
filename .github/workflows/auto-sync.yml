@@ -10,6 +10,8 @@ on:
         description: 'notice text'
         required: false
         default: ''
+  schedule:
+    - cron: '0 */6 * * *'
 permissions:
   contents: write
 jobs:
@@ -50,8 +52,8 @@ jobs:
           NOTICE: ${{ inputs.notice }}
       - name: Commit and push
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
           git add keys.json index.html
-          git diff --cached --quiet || git commit -m "auto-sync keys.json and index.html"
+          git diff --cached --quiet || git commit -m "Auto update keys 🤖 - $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push
